@@ -1,0 +1,1577 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LantingGuide — информация о клиниках и помощь с записью в Китае</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts supporting Cyrillic, Simplified Chinese, and Latin -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', '"Noto Sans SC"', 'sans-serif'],
+                    },
+                    colors: {
+                        slatebrand: {
+                            950: '#091726',
+                            900: '#0F2438',
+                            800: '#16324A',
+                            700: '#214768',
+                        },
+                        alabaster: {
+                            50: '#F7F9FB',
+                            100: '#EEF2F6',
+                        },
+                        jade: {
+                            50: '#EAF6F2',
+                            100: '#D0ECE3',
+                            500: '#157A6E',
+                            600: '#157A6E',
+                            700: '#106157',
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        .hero-surface {
+            background-color: #0F2438;
+            background-image:
+                radial-gradient(at 88% 14%, rgba(21, 122, 110, 0.28) 0px, transparent 52%),
+                radial-gradient(at 15% 85%, rgba(33, 71, 104, 0.22) 0px, transparent 48%),
+                linear-gradient(160deg, #0F2438 0%, #16324A 60%, #0D2032 100%);
+        }
+
+        .landscape-fallback {
+            background: linear-gradient(135deg, #0F2438 0%, #16324A 55%, #157A6E 100%);
+        }
+
+        .editorial-card {
+            transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+        }
+        .editorial-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 28px -12px rgba(15, 36, 56, 0.14);
+        }
+    </style>
+</head>
+<body class="bg-alabaster-50 text-slate-800 antialiased selection:bg-jade-600 selection:text-white">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between py-3.5 gap-4">
+                <a href="#top" class="shrink-0 inline-flex items-baseline text-2xl sm:text-[26px] font-bold tracking-tight select-none" aria-label="LantingGuide">
+                    <span class="text-[#0F2438]">Lanting</span><span class="text-[#157A6E]">Guide</span>
+                </a>
+
+                <nav class="hidden lg:flex items-center gap-6 text-sm font-semibold text-slate-600" aria-label="Primary Navigation">
+                    <a href="#advantages" class="hover:text-[#157A6E] transition" data-i18n="nav_advantages">Преимущества</a>
+                    <a href="#process" class="hover:text-[#157A6E] transition" data-i18n="nav_process">Этапы работы</a>
+                    <a href="#cities" class="hover:text-[#157A6E] transition" data-i18n="nav_cities">Города</a>
+                    <a href="#matcher" class="hover:text-[#157A6E] transition" data-i18n="nav_matcher">Подбор и запрос</a>
+                    <a href="#scope" class="hover:text-[#157A6E] transition" data-i18n="nav_scope">Условия и дисклеймер</a>
+                </nav>
+
+                <div class="flex items-center gap-2.5">
+                    <div class="inline-flex items-center bg-alabaster-100 p-1 rounded-xl border border-slate-200" role="group" aria-label="Language Switcher">
+                        <button type="button" id="lang-btn-ru" onclick="switchLanguage('ru')" class="px-2.5 py-1.5 rounded-lg text-xs font-bold transition bg-white text-[#0F2438] shadow-sm">
+                            RU
+                        </button>
+                        <button type="button" id="lang-btn-zh" onclick="switchLanguage('zh')" class="px-2.5 py-1.5 rounded-lg text-xs font-bold transition text-slate-600 hover:text-[#0F2438]">
+                            中文
+                        </button>
+                        <button type="button" id="lang-btn-en" onclick="switchLanguage('en')" class="px-2.5 py-1.5 rounded-lg text-xs font-bold transition text-slate-600 hover:text-[#0F2438]">
+                            EN
+                        </button>
+                    </div>
+
+                    <button type="button" onclick="openConsultModal()" class="hidden sm:inline-flex items-center gap-1.5 bg-[#157A6E] hover:bg-[#106157] text-white text-xs font-bold px-3.5 py-2 rounded-xl transition shadow-sm">
+                        <i class="fa-regular fa-comment-dots"></i>
+                        <span data-i18n="nav_contact_cta">Консультация</span>
+                    </button>
+
+                    <button type="button" onclick="toggleMobileNav()" aria-label="Toggle Menu" class="lg:hidden p-2.5 rounded-xl text-slate-700 hover:bg-alabaster-100 transition">
+                        <i class="fa-solid fa-bars text-base"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="mobile-nav" class="hidden lg:hidden bg-white border-t border-slate-200/80 px-4 py-3 space-y-1">
+            <a href="#advantages" onclick="closeMobileNav()" class="block px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-alabaster-50" data-i18n="nav_advantages">Преимущества</a>
+            <a href="#process" onclick="closeMobileNav()" class="block px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-alabaster-50" data-i18n="nav_process">Этапы работы</a>
+            <a href="#cities" onclick="closeMobileNav()" class="block px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-alabaster-50" data-i18n="nav_cities">Города</a>
+            <a href="#matcher" onclick="closeMobileNav()" class="block px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-alabaster-50" data-i18n="nav_matcher">Подбор и запрос</a>
+            <a href="#scope" onclick="closeMobileNav()" class="block px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-alabaster-50" data-i18n="nav_scope">Условия и дисклеймер</a>
+            <a href="#price-list" onclick="closeMobileNav()" class="block px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-alabaster-50">Прайс / 报价</a>
+        </div>
+    </header>
+
+    <main id="top">
+        <!-- Hero Section -->
+        <section class="hero-surface text-white py-14 sm:py-20 lg:py-24 border-b border-slatebrand-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                    <div class="lg:col-span-7 space-y-6">
+                        <div class="inline-flex items-center gap-2 bg-white/10 border border-white/15 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium text-emerald-200">
+                            <span class="w-2 h-2 rounded-full bg-[#157A6E]"></span>
+                            <span data-i18n="hero_badge">Немедицинская координация в Китае • 兰亭导医</span>
+                        </div>
+
+                        <h1 class="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight leading-tight" data-i18n="hero_title">
+                            Информация о клиниках Китая, помощь с записью и координация на месте
+                        </h1>
+
+                        <p class="text-base sm:text-lg text-slate-200 leading-relaxed" data-i18n="hero_lead">
+                            Мы специализируемся на систематизации информации о клиниках Китая, помощи с записью на приём и координации общения для русскоязычных пациентов. Основной фокус — Шанхай (в особенности сердечно-сосудистое и другие профильные направления), северные города рядом с Россией — Харбин и Хэйхэ, а также южные города, такие как Санья. По другим направлениям свяжитесь с нами заранее — мы сообщим, сможем ли помочь.
+                        </p>
+
+                        <div class="flex flex-wrap gap-3 pt-1">
+                            <button type="button" onclick="openConsultModal()" class="inline-flex items-center gap-2 bg-[#157A6E] hover:bg-[#106157] text-white font-bold px-6 py-3.5 rounded-xl text-sm transition shadow-md">
+                                <i class="fa-regular fa-comment-dots"></i>
+                                <span data-i18n="hero_cta_primary">Связаться для консультации</span>
+                            </button>
+                            <a href="#cities" class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/15 border border-white/20 text-white font-semibold px-5 py-3.5 rounded-xl text-sm transition">
+                                <i class="fa-solid fa-location-dot text-emerald-300"></i>
+                                <span data-i18n="hero_cta_secondary">Посмотреть города</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-5">
+                        <div class="relative rounded-3xl overflow-hidden border border-white/20 bg-slatebrand-950 shadow-2xl landscape-fallback min-h-[360px] flex flex-col justify-between">
+                            <img
+                                src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1000&q=80"
+                                alt="Calm mountain valley and river landscape"
+                                onerror="this.style.display='none'"
+                                class="absolute inset-0 w-full h-full object-cover"
+                            >
+                            <div class="absolute inset-0 bg-gradient-to-b from-slatebrand-950/75 via-slatebrand-950/80 to-slatebrand-950/95"></div>
+
+                            <div class="relative z-10 p-6 sm:p-7 space-y-3">
+                                <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider text-emerald-300 bg-slatebrand-950/90 border border-emerald-400/30 px-3 py-1 rounded-lg" data-i18n="hero_card_kicker">
+                                    НЕМЕДИЦИНСКАЯ КООРДИНАЦИЯ
+                                </span>
+                                <h2 class="text-xl sm:text-2xl font-extrabold text-white leading-snug" data-i18n="hero_card_heading">
+                                    Информация, запись, перевод и сопровождение
+                                </h2>
+                            </div>
+
+                            <div class="relative z-10 m-4 sm:m-5 mt-0 rounded-2xl bg-slatebrand-950/90 backdrop-blur-md border border-white/15 p-5 space-y-3.5 text-sm text-slate-100 shadow-lg">
+                                <div class="flex items-start gap-3">
+                                    <span class="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-300 flex items-center justify-center shrink-0 mt-0.5 text-xs">
+                                        <i class="fa-solid fa-check"></i>
+                                    </span>
+                                    <span class="leading-relaxed" data-i18n="hero_card_pt1">
+                                        Шанхай (сердечно-сосудистый профиль), а также Харбин и Хэйхэ по стоматологии, ортопедии, ревматологии и др.
+                                    </span>
+                                </div>
+                                <div class="flex items-start gap-3">
+                                    <span class="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-300 flex items-center justify-center shrink-0 mt-0.5 text-xs">
+                                        <i class="fa-solid fa-check"></i>
+                                    </span>
+                                    <span class="leading-relaxed" data-i18n="hero_card_pt2">
+                                        Южные направления, включая Санья, а также предварительная консультация по другим запросам
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Four Core Coordination Advantages Section -->
+        <section id="advantages" class="py-16 lg:py-24 bg-white border-b border-slate-200/80">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-3xl mb-12">
+                    <span class="text-xs font-extrabold uppercase tracking-widest text-[#157A6E]" data-i18n="adv_kicker">Четыре преимущества координации</span>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold text-[#0F2438] mt-2" data-i18n="adv_title">
+                        Организованная поддержка на каждом этапе
+                    </h2>
+                    <p class="text-slate-600 mt-3 text-sm sm:text-base leading-relaxed" data-i18n="adv_subtitle">
+                        Систематизация открытых данных о клиниках, согласование записи, русско-китайская коммуникация и прозрачное разделение оплат.
+                    </p>
+                </div>
+
+                <div class="grid sm:grid-cols-2 xl:grid-cols-4 gap-6">
+                    <div class="rounded-2xl bg-alabaster-50 border border-slate-200/90 p-6 editorial-card">
+                        <div class="w-11 h-11 rounded-xl bg-[#0F2438] text-emerald-300 flex items-center justify-center mb-4">
+                            <i class="fa-solid fa-layer-group text-base"></i>
+                        </div>
+                        <h3 class="text-base sm:text-lg font-extrabold text-[#0F2438] mb-2" data-i18n="adv1_title">
+                            Прозрачная информация и подбор отделений
+                        </h3>
+                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed" data-i18n="adv1_desc">
+                            Собираем и структурируем открытые сведения о больницах, профильных отделениях и необходимых документах до вашей поездки.
+                        </p>
+                    </div>
+
+                    <div class="rounded-2xl bg-alabaster-50 border border-slate-200/90 p-6 editorial-card">
+                        <div class="w-11 h-11 rounded-xl bg-[#157A6E] text-white flex items-center justify-center mb-4">
+                            <i class="fa-regular fa-calendar-check text-base"></i>
+                        </div>
+                        <h3 class="text-base sm:text-lg font-extrabold text-[#0F2438] mb-2" data-i18n="adv2_title">
+                            Помощь с записью и подготовка к визиту
+                        </h3>
+                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed" data-i18n="adv2_desc">
+                            Помогаем согласовать запись через официальные каналы клиники и подготовить пакет выписок; финальное расписание утверждает больница.
+                        </p>
+                    </div>
+
+                    <div class="rounded-2xl bg-alabaster-50 border border-slate-200/90 p-6 editorial-card">
+                        <div class="w-11 h-11 rounded-xl bg-[#0F2438] text-emerald-300 flex items-center justify-center mb-4">
+                            <i class="fa-solid fa-language text-base"></i>
+                        </div>
+                        <h3 class="text-base sm:text-lg font-extrabold text-[#0F2438] mb-2" data-i18n="adv3_title">
+                            Русско-китайский перевод и сопровождение
+                        </h3>
+                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed" data-i18n="adv3_desc">
+                            Координируем перевод документов и сопровождение в клинике, помогая с языковым барьером и навигацией по маршруту.
+                        </p>
+                    </div>
+
+                    <div class="rounded-2xl bg-alabaster-50 border border-slate-200/90 p-6 editorial-card">
+                        <div class="w-11 h-11 rounded-xl bg-[#157A6E] text-white flex items-center justify-center mb-4">
+                            <i class="fa-solid fa-scale-balanced text-base"></i>
+                        </div>
+                        <h3 class="text-base sm:text-lg font-extrabold text-[#0F2438] mb-2" data-i18n="adv4_title">
+                            Чёткие границы услуг и раздельные расчёты
+                        </h3>
+                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed" data-i18n="adv4_desc">
+                            Работаем строго в рамках немедицинской координации. Оплата услуг LantingGuide рассчитывается отдельно от счетов больницы.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7-Step Process Diagram Section -->
+        <section id="process" class="py-16 lg:py-24 bg-alabaster-100 border-b border-slate-200/80">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-3xl mb-12">
+                    <span class="text-xs font-extrabold uppercase tracking-widest text-[#157A6E]" data-i18n="proc_kicker">Схема координации (7 этапов)</span>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold text-[#0F2438] mt-2" data-i18n="proc_title">
+                        От консультации до сопровождения после визита
+                    </h2>
+                    <p class="text-slate-600 mt-3 text-sm sm:text-base leading-relaxed" data-i18n="proc_subtitle">
+                        Последовательный организационный маршрут: от обсуждения запроса и перевода выписок до сопровождения на приёме и записи на повторный визит.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                    <div class="rounded-2xl bg-white border border-slate-200/90 p-5 sm:p-6 flex flex-col justify-between shadow-sm editorial-card">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-4">
+                                <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-[#0F2438] text-white font-extrabold text-sm shadow-sm">1</span>
+                                <span class="w-8 h-8 rounded-lg bg-jade-50 text-[#157A6E] flex items-center justify-center text-sm"><i class="fa-regular fa-comments"></i></span>
+                            </div>
+                            <h3 class="text-base font-extrabold text-[#0F2438] mb-2 leading-snug" data-i18n="step1_title">Обсуждение запроса</h3>
+                            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed" data-i18n="step1_desc">Уточняем желаемый город, профильное направление, ориентировочные сроки поездки и объём организационной помощи.</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] font-bold text-[#157A6E]">
+                            <span data-i18n="step_tag_stage">Этап координации</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </div>
+                    </div>
+
+                    <div class="rounded-2xl bg-white border border-slate-200/90 p-5 sm:p-6 flex flex-col justify-between shadow-sm editorial-card">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-4">
+                                <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-[#157A6E] text-white font-extrabold text-sm shadow-sm">2</span>
+                                <span class="w-8 h-8 rounded-lg bg-jade-50 text-[#157A6E] flex items-center justify-center text-sm"><i class="fa-solid fa-file-pen"></i></span>
+                            </div>
+                            <h3 class="text-base font-extrabold text-[#0F2438] mb-2 leading-snug" data-i18n="step2_title">Подготовка и перевод документов</h3>
+                            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed" data-i18n="step2_desc">Помогаем систематизировать имеющиеся выписки и результаты обследований и перевести их на китайский язык.</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] font-bold text-[#157A6E]">
+                            <span data-i18n="step_tag_stage">Этап координации</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </div>
+                    </div>
+
+                    <div class="rounded-2xl bg-white border border-slate-200/90 p-5 sm:p-6 flex flex-col justify-between shadow-sm editorial-card">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-4">
+                                <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-[#0F2438] text-white font-extrabold text-sm shadow-sm">3</span>
+                                <span class="w-8 h-8 rounded-lg bg-jade-50 text-[#157A6E] flex items-center justify-center text-sm"><i class="fa-regular fa-calendar-check"></i></span>
+                            </div>
+                            <h3 class="text-base font-extrabold text-[#0F2438] mb-2 leading-snug" data-i18n="step3_title">Информация о клиниках и заявка на запись</h3>
+                            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed" data-i18n="step3_desc">Предоставляем открытые сведения о больницах и отделениях и помогаем оформить заявку на запись на приём.</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] font-bold text-[#157A6E]">
+                            <span data-i18n="step_tag_stage">Этап координации</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </div>
+                    </div>
+
+                    <div class="rounded-2xl bg-white border border-slate-200/90 p-5 sm:p-6 flex flex-col justify-between shadow-sm editorial-card">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-4">
+                                <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-[#157A6E] text-white font-extrabold text-sm shadow-sm">4</span>
+                                <span class="w-8 h-8 rounded-lg bg-jade-50 text-[#157A6E] flex items-center justify-center text-sm"><i class="fa-solid fa-compass"></i></span>
+                            </div>
+                            <h3 class="text-base font-extrabold text-[#0F2438] mb-2 leading-snug" data-i18n="step4_title">Информация о поездке и логистике</h3>
+                            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed" data-i18n="step4_desc">Передаём памятку по документам, транспорту, правилам посещения клиники и практическим нюансам пребывания.</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] font-bold text-[#157A6E]">
+                            <span data-i18n="step_tag_stage">Этап координации</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </div>
+                    </div>
+
+                    <div class="rounded-2xl bg-white border border-slate-200/90 p-5 sm:p-6 flex flex-col justify-between shadow-sm editorial-card">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-4">
+                                <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-[#0F2438] text-white font-extrabold text-sm shadow-sm">5</span>
+                                <span class="w-8 h-8 rounded-lg bg-jade-50 text-[#157A6E] flex items-center justify-center text-sm"><i class="fa-solid fa-map-signs"></i></span>
+                            </div>
+                            <h3 class="text-base font-extrabold text-[#0F2438] mb-2 leading-snug" data-i18n="step5_title">Навигация и ориентирование по прибытии</h3>
+                            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed" data-i18n="step5_desc">Помогаем сориентироваться по прибытии в город и клинику, с регистратурой, талонами и порядком прохождения кабинетов.</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] font-bold text-[#157A6E]">
+                            <span data-i18n="step_tag_stage">Этап координации</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </div>
+                    </div>
+
+                    <div class="rounded-2xl bg-white border border-slate-200/90 p-5 sm:p-6 flex flex-col justify-between shadow-sm editorial-card">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-4">
+                                <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-[#157A6E] text-white font-extrabold text-sm shadow-sm">6</span>
+                                <span class="w-8 h-8 rounded-lg bg-jade-50 text-[#157A6E] flex items-center justify-center text-sm"><i class="fa-solid fa-people-arrows"></i></span>
+                            </div>
+                            <h3 class="text-base font-extrabold text-[#0F2438] mb-2 leading-snug" data-i18n="step6_title">Сопровождение и перевод на приёме</h3>
+                            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed" data-i18n="step6_desc">Обеспечиваем русско-китайский перевод при общении в клинике, оформлении анализов и прямой оплате в кассу больницы.</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] font-bold text-[#157A6E]">
+                            <span data-i18n="step_tag_stage">Этап координации</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </div>
+                    </div>
+
+                    <div class="rounded-2xl bg-white border-2 border-[#157A6E]/35 p-5 sm:p-6 flex flex-col justify-between shadow-sm editorial-card sm:col-span-2 lg:col-span-2">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-4">
+                                <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-[#0F2438] text-white font-extrabold text-sm shadow-sm">7</span>
+                                <span class="w-8 h-8 rounded-lg bg-jade-50 text-[#157A6E] flex items-center justify-center text-sm"><i class="fa-solid fa-file-circle-check"></i></span>
+                            </div>
+                            <h3 class="text-base font-extrabold text-[#0F2438] mb-2 leading-snug" data-i18n="step7_title">Запись на повторный визит и передача материалов</h3>
+                            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed" data-i18n="step7_desc">Помогаем получить и перевести итоговые выписки и результаты обследований на русский язык, а при необходимости — согласовать дату повторного визита.</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] font-bold text-[#157A6E]">
+                            <span data-i18n="step_tag_final">Этап 07 / 07 • Завершение маршрута</span>
+                            <i class="fa-solid fa-check"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-8 rounded-2xl bg-white border-l-4 border-[#157A6E] border-y border-r border-slate-200/90 p-5 sm:p-6 shadow-sm flex items-start gap-4">
+                    <div class="w-10 h-10 rounded-xl bg-jade-50 text-[#157A6E] flex items-center justify-center shrink-0 mt-0.5 text-base">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <p class="text-sm sm:text-base font-bold text-[#0F2438] leading-relaxed" data-i18n="proc_notice">
+                        Решение о приёме пациента, время записи и план лечения определяются исключительно клиникой. Медицинские услуги оплачиваются напрямую в клинику, стоимость координационного сопровождения согласовывается отдельно.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Key Cities & Directions Section -->
+        <section id="cities" class="py-16 lg:py-24 bg-white border-b border-slate-200/80">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-3xl mb-12">
+                    <span class="text-xs font-extrabold uppercase tracking-widest text-[#157A6E]" data-i18n="cities_kicker">География координации</span>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold text-[#0F2438] mt-2" data-i18n="cities_title">
+                        Шанхай, Харбин, Хэйхэ и Санья
+                    </h2>
+                    <p class="text-slate-600 mt-3 text-sm sm:text-base leading-relaxed" data-i18n="cities_subtitle">
+                        Нажмите «Консультация» на карточке города, чтобы сразу открыть окно обращения с выбранным направлением.
+                    </p>
+                </div>
+
+                <div class="grid sm:grid-cols-2 xl:grid-cols-4 gap-6">
+                    <!-- Shanghai -->
+                    <article class="rounded-3xl bg-alabaster-50 border-2 border-[#157A6E] overflow-hidden flex flex-col justify-between editorial-card">
+                        <div>
+                            <div class="relative h-48 w-full landscape-fallback overflow-hidden">
+                                <img
+                                    src="https://images.unsplash.com/photo-1545893835-abaa50cbe628?auto=format&fit=crop&w=900&q=80"
+                                    alt="Shanghai architectural skyline and riverfront"
+                                    onerror="this.style.display='none'"
+                                    class="w-full h-full object-cover"
+                                >
+                                <div class="absolute inset-0 bg-gradient-to-t from-slatebrand-950/90 via-slatebrand-950/35 to-transparent"></div>
+                                <span class="absolute top-3.5 left-3.5 bg-[#157A6E] text-white text-[11px] font-bold px-3 py-1 rounded-full" data-i18n="city_sh_tag">
+                                    Основной фокус
+                                </span>
+                                <div class="relative z-10 h-full flex flex-col justify-end p-4 text-white">
+                                    <h3 class="text-lg font-extrabold" data-i18n="city_sh_name">Шанхай (上海)</h3>
+                                </div>
+                            </div>
+                            <div class="p-5">
+                                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed" data-i18n="city_sh_desc">
+                                    Ключевое направление — координация информации о клиниках и запись по сердечно-сосудистому и другим профильным направлениям.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="px-5 pb-5">
+                            <button type="button" onclick="openCityConsultation('shanghai')" class="w-full py-2.5 px-4 rounded-xl bg-[#157A6E] hover:bg-[#106157] text-white text-xs sm:text-sm font-bold transition inline-flex items-center justify-center gap-2 shadow-sm">
+                                <i class="fa-regular fa-comment-dots"></i>
+                                <span data-i18n="city_consult_btn">Консультация</span>
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- Harbin -->
+                    <article class="rounded-3xl bg-alabaster-50 border border-slate-200 overflow-hidden flex flex-col justify-between editorial-card">
+                        <div>
+                            <div class="relative h-48 w-full landscape-fallback overflow-hidden">
+                                <img
+                                    src="https://images.unsplash.com/photo-1483664852095-d6cc6870702d?auto=format&fit=crop&w=900&q=80"
+                                    alt="Northern pine forest and snow landscape"
+                                    onerror="this.style.display='none'"
+                                    class="w-full h-full object-cover"
+                                >
+                                <div class="absolute inset-0 bg-gradient-to-t from-slatebrand-950/90 via-slatebrand-950/35 to-transparent"></div>
+                                <span class="absolute top-3.5 left-3.5 bg-white/95 text-[#0F2438] text-[11px] font-bold px-3 py-1 rounded-full" data-i18n="city_hrb_tag">
+                                    Северный узел
+                                </span>
+                                <div class="relative z-10 h-full flex flex-col justify-end p-4 text-white">
+                                    <h3 class="text-lg font-extrabold" data-i18n="city_hrb_name">Харбин (哈尔滨)</h3>
+                                </div>
+                            </div>
+                            <div class="p-5">
+                                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed" data-i18n="city_hrb_desc">
+                                    Крупный северный город рядом с Россией — подбор информации и запись в многопрофильные клиники (стоматология, ортопедия, ревматология и др.).
+                                </p>
+                            </div>
+                        </div>
+                        <div class="px-5 pb-5">
+                            <button type="button" onclick="openCityConsultation('harbin')" class="w-full py-2.5 px-4 rounded-xl bg-[#0F2438] hover:bg-[#157A6E] text-white text-xs sm:text-sm font-bold transition inline-flex items-center justify-center gap-2">
+                                <i class="fa-regular fa-comment-dots"></i>
+                                <span data-i18n="city_consult_btn">Консультация</span>
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- Heihe -->
+                    <article class="rounded-3xl bg-alabaster-50 border border-slate-200 overflow-hidden flex flex-col justify-between editorial-card">
+                        <div>
+                            <div class="relative h-48 w-full landscape-fallback overflow-hidden">
+                                <img
+                                    src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=900&q=80"
+                                    alt="Calm river valley and green hills"
+                                    onerror="this.style.display='none'"
+                                    class="w-full h-full object-cover"
+                                >
+                                <div class="absolute inset-0 bg-gradient-to-t from-slatebrand-950/90 via-slatebrand-950/35 to-transparent"></div>
+                                <span class="absolute top-3.5 left-3.5 bg-white/95 text-[#0F2438] text-[11px] font-bold px-3 py-1 rounded-full" data-i18n="city_hek_tag">
+                                    Приграничный город
+                                </span>
+                                <div class="relative z-10 h-full flex flex-col justify-end p-4 text-white">
+                                    <h3 class="text-lg font-extrabold" data-i18n="city_hek_name">Хэйхэ (黑河)</h3>
+                                </div>
+                            </div>
+                            <div class="p-5">
+                                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed" data-i18n="city_hek_desc">
+                                    Удобный приграничный маршрут рядом с Благовещенском — помощь с записью на стоматологию, восстановительные программы и обследования.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="px-5 pb-5">
+                            <button type="button" onclick="openCityConsultation('heihe')" class="w-full py-2.5 px-4 rounded-xl bg-[#0F2438] hover:bg-[#157A6E] text-white text-xs sm:text-sm font-bold transition inline-flex items-center justify-center gap-2">
+                                <i class="fa-regular fa-comment-dots"></i>
+                                <span data-i18n="city_consult_btn">Консультация</span>
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- Sanya -->
+                    <article class="rounded-3xl bg-alabaster-50 border border-slate-200 overflow-hidden flex flex-col justify-between editorial-card">
+                        <div>
+                            <div class="relative h-48 w-full landscape-fallback overflow-hidden">
+                                <img
+                                    src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80"
+                                    alt="Southern coastal ocean and sandy shoreline"
+                                    onerror="this.style.display='none'"
+                                    class="w-full h-full object-cover"
+                                >
+                                <div class="absolute inset-0 bg-gradient-to-t from-slatebrand-950/90 via-slatebrand-950/35 to-transparent"></div>
+                                <span class="absolute top-3.5 left-3.5 bg-white/95 text-[#0F2438] text-[11px] font-bold px-3 py-1 rounded-full" data-i18n="city_sy_tag">
+                                    Южное направление
+                                </span>
+                                <div class="relative z-10 h-full flex flex-col justify-end p-4 text-white">
+                                    <h3 class="text-lg font-extrabold" data-i18n="city_sy_name">Санья (三亚)</h3>
+                                </div>
+                            </div>
+                            <div class="p-5">
+                                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed" data-i18n="city_sy_desc">
+                                    Южное приморское направление — помощь с информацией о клиниках, обследованиями и записью во время пребывания на острове.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="px-5 pb-5">
+                            <button type="button" onclick="openCityConsultation('sanya')" class="w-full py-2.5 px-4 rounded-xl bg-[#0F2438] hover:bg-[#157A6E] text-white text-xs sm:text-sm font-bold transition inline-flex items-center justify-center gap-2">
+                                <i class="fa-regular fa-comment-dots"></i>
+                                <span data-i18n="city_consult_btn">Консультация</span>
+                            </button>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Hospital & Consultation Matcher -->
+        <section id="matcher" class="py-16 lg:py-24 bg-alabaster-50 border-b border-slate-200/80">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="rounded-3xl border border-slate-200 bg-white overflow-hidden shadow-sm">
+                    <div class="bg-[#0F2438] text-white px-6 sm:px-10 py-7">
+                        <span class="text-xs font-extrabold uppercase tracking-widest text-emerald-300" data-i18n="matcher_kicker">Интерактивный подбор</span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold mt-1" data-i18n="matcher_title">
+                            Подбор направления и формирование черновика запроса
+                        </h2>
+                        <p class="text-slate-300 text-sm mt-2 leading-relaxed" data-i18n="matcher_subtitle">
+                            Выберите город, направление и удобный мессенджер, чтобы сразу получить готовый текст обращения и организационные рекомендации.
+                        </p>
+                    </div>
+
+                    <div class="p-6 sm:p-10 space-y-6">
+                        <div class="grid md:grid-cols-3 gap-5">
+                            <div>
+                                <label for="matcher-city" class="block text-sm font-bold text-[#0F2438] mb-2" data-i18n="matcher_lbl_city">
+                                    Город
+                                </label>
+                                <select id="matcher-city" onchange="updateMatcher()" class="w-full rounded-xl border border-slate-300 bg-alabaster-50 px-4 py-3 text-sm font-semibold text-slate-800 focus:border-[#157A6E] focus:outline-none">
+                                    <option value="shanghai" data-i18n="opt_city_sh">Шанхай (上海)</option>
+                                    <option value="harbin" data-i18n="opt_city_hrb">Харбин (哈尔滨)</option>
+                                    <option value="heihe" data-i18n="opt_city_hek">Хэйхэ (黑河)</option>
+                                    <option value="sanya" data-i18n="opt_city_sy">Санья (三亚)</option>
+                                    <option value="other" data-i18n="opt_city_other">Другой город / обсудить заранее</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="matcher-topic" class="block text-sm font-bold text-[#0F2438] mb-2" data-i18n="matcher_lbl_topic">
+                                    Направление / профиль
+                                </label>
+                                <select id="matcher-topic" onchange="updateMatcher()" class="w-full rounded-xl border border-slate-300 bg-alabaster-50 px-4 py-3 text-sm font-semibold text-slate-800 focus:border-[#157A6E] focus:outline-none">
+                                    <option value="cardiovascular" data-i18n="opt_topic_cardio">Сердечно-сосудистое направление (心脑血管)</option>
+                                    <option value="dentistry" data-i18n="opt_topic_dentistry">Стоматология (牙科)</option>
+                                    <option value="ortho_rheuma" data-i18n="opt_topic_ortho">Ортопедия и ревматология (骨科/风湿)</option>
+                                    <option value="checkup" data-i18n="opt_topic_checkup">Комплексное обследование (体检)</option>
+                                    <option value="other_direction" data-i18n="opt_topic_other">Другое направление (уточнить возможность)</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="matcher-messenger" class="block text-sm font-bold text-[#0F2438] mb-2" data-i18n="matcher_lbl_messenger">
+                                    Предпочтительный мессенджер
+                                </label>
+                                <select id="matcher-messenger" onchange="updateMatcher()" class="w-full rounded-xl border border-slate-300 bg-alabaster-50 px-4 py-3 text-sm font-semibold text-slate-800 focus:border-[#157A6E] focus:outline-none">
+                                    <option value="telegram">Telegram</option>
+                                    <option value="whatsapp">WhatsApp</option>
+                                    <option value="wechat">WeChat / 微信</option>
+                                    <option value="max">MAX</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="matcher-notes" class="block text-sm font-bold text-[#0F2438] mb-2" data-i18n="matcher_lbl_notes">
+                                Дополнительные детали (по желанию)
+                            </label>
+                            <input
+                                type="text"
+                                id="matcher-notes"
+                                oninput="updateMatcher()"
+                                data-i18n-placeholder="matcher_notes_ph"
+                                placeholder="Например: примерные даты поездки, нужны ли перевод выписок и сопровождение..."
+                                class="w-full rounded-xl border border-slate-300 bg-alabaster-50 px-4 py-3 text-sm text-slate-800 focus:border-[#157A6E] focus:outline-none"
+                            >
+                        </div>
+
+                        <div class="rounded-2xl bg-alabaster-50 border border-slate-200 p-5 sm:p-6 space-y-4">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <h3 id="matcher-guidance-title" class="text-base sm:text-lg font-extrabold text-[#0F2438]"></h3>
+                                <span class="text-xs font-semibold text-[#157A6E] bg-jade-50 border border-[#157A6E]/20 px-3 py-1 rounded-full" data-i18n="matcher_nonmed_pill">
+                                    Без медицинских советов и диагнозов
+                                </span>
+                            </div>
+
+                            <p id="matcher-guidance-text" class="text-xs sm:text-sm text-slate-600 leading-relaxed"></p>
+
+                            <ul id="matcher-steps-list" class="space-y-2 text-xs sm:text-sm text-slate-700"></ul>
+                        </div>
+
+                        <div class="rounded-2xl bg-jade-50 border border-[#157A6E]/25 p-5 sm:p-6 space-y-4">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-xs sm:text-sm font-extrabold text-[#0F2438]" data-i18n="matcher_summary_lbl">
+                                    Готовый черновик сообщения
+                                </span>
+                                <button type="button" onclick="copyMatcherSummary()" class="inline-flex items-center gap-1.5 bg-[#0F2438] hover:bg-slatebrand-800 text-white text-xs font-bold px-3.5 py-2 rounded-xl transition">
+                                    <i class="fa-regular fa-copy"></i>
+                                    <span id="copy-matcher-btn-label" data-i18n="btn_copy">Копировать</span>
+                                </button>
+                            </div>
+
+                            <pre id="matcher-summary-output" class="bg-white rounded-xl border border-slate-200 p-4 text-xs sm:text-sm text-slate-800 whitespace-pre-wrap font-sans leading-relaxed"></pre>
+
+                            <div class="flex flex-wrap items-center gap-2.5 pt-1">
+                                <button type="button" onclick="openChannelModal('telegram')" class="inline-flex items-center gap-2 bg-[#229ED9] hover:bg-[#1b89bd] text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl transition">
+                                    <i class="fa-brands fa-telegram"></i>
+                                    <span>Telegram</span>
+                                </button>
+                                <button type="button" onclick="openChannelModal('whatsapp')" class="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#1fb858] text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl transition">
+                                    <i class="fa-brands fa-whatsapp"></i>
+                                    <span>WhatsApp</span>
+                                </button>
+                                <button type="button" onclick="openChannelModal('wechat')" class="inline-flex items-center gap-2 bg-[#07C160] hover:bg-[#06a853] text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl transition">
+                                    <i class="fa-brands fa-weixin"></i>
+                                    <span>WeChat / 微信</span>
+                                </button>
+                                <button type="button" onclick="openChannelModal('max')" class="inline-flex items-center gap-2 bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl transition">
+                                    <i class="fa-solid fa-comment-dots"></i>
+                                    <span>MAX</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Service Scope & Clear Disclaimer Section -->
+        <section id="scope" class="py-16 lg:py-20 bg-alabaster-100 border-b border-slate-200/80">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="rounded-3xl bg-white border border-slate-200 p-6 sm:p-10 space-y-5 shadow-sm">
+                    <div class="flex items-start gap-4">
+                        <div class="w-11 h-11 rounded-xl bg-amber-500/15 text-amber-700 flex items-center justify-center text-lg shrink-0 mt-0.5">
+                            <i class="fa-solid fa-circle-info"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs font-extrabold uppercase tracking-widest text-[#157A6E]" data-i18n="scope_kicker">Границы услуг и отказ от гарантий</span>
+                            <h2 class="text-xl sm:text-2xl font-extrabold text-[#0F2438] mt-1" data-i18n="scope_title">
+                                Объём услуг LantingGuide и информационный дисклеймер
+                            </h2>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4 text-sm text-slate-700 leading-relaxed">
+                        <p class="font-semibold text-[#0F2438]" data-i18n="scope_p1">
+                            LantingGuide оказывает исключительно немедицинские информационные и организационные услуги: систематизацию информации о больницах и помощь с записью на приём, координацию перевода медицинских документов, общую организационную консультацию по поездке и сопровождение.
+                        </p>
+                        <p class="rounded-2xl bg-alabaster-50 border border-slate-200 p-4 text-[#0F2438]" data-i18n="scope_p2">
+                            LantingGuide не является медицинской организацией или врачом, не ставит диагнозы, не назначает обследования или лечение и не даёт медицинских рекомендаций. Мы не гарантируем медицинские результаты, сроки приёма или решение больницы о приёме пациента; все клинические решения принимаются выбранной больницей и лечащими врачами.
+                        </p>
+                        <p data-i18n="scope_p3">
+                            Оплата медицинских услуг, анализов и обследований производится напрямую в больницу по её правилам и тарифам, отдельно от стоимости организационно-координационных услуг LantingGuide.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    <!-- Footer -->
+    <footer class="bg-slatebrand-950 text-slate-300 border-t border-slatebrand-800 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+            <div class="space-y-1">
+                <p class="text-sm sm:text-base font-bold text-white">
+                    LantingGuide — информация о клиниках и помощь с записью в Китае
+                </p>
+                <p class="text-xs text-slate-400" data-i18n="footer_note">
+                    Немедицинская информационная и координационная поддержка. Оплата медицинских услуг производится напрямую в больницу.
+                </p>
+            </div>
+            <p class="text-xs text-slate-400 max-w-md leading-relaxed" data-i18n="footer_disclaimer">
+                Не является медицинской консультацией или гарантией приёма/результатов лечения.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Interactive Consultation Modal -->
+    <div id="channel-modal" class="hidden fixed inset-0 z-50 bg-slatebrand-950/75 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="channel-modal-title">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl border border-slate-200 relative space-y-5 max-h-[92vh] overflow-y-auto">
+            <button type="button" onclick="closeChannelModal()" aria-label="Close" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-alabaster-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="flex items-center gap-3.5 pr-8">
+                <div id="channel-modal-badge" class="w-11 h-11 rounded-xl bg-[#229ED9] text-white flex items-center justify-center text-xl shrink-0">
+                    <i id="channel-modal-icon" class="fa-brands fa-telegram"></i>
+                </div>
+                <div>
+                    <h3 id="channel-modal-title" class="text-lg font-extrabold text-[#0F2438]">LantingGuide</h3>
+                    <p class="text-xs text-slate-500">LantingGuide — информация о клиниках и помощь с записью в Китае</p>
+                </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-3">
+                <div>
+                    <label for="modal-city-select" class="block text-xs font-bold text-[#0F2438] mb-1" data-i18n="matcher_lbl_city">Город</label>
+                    <select id="modal-city-select" onchange="syncModalToMatcher()" class="w-full rounded-xl border border-slate-300 bg-alabaster-50 px-3 py-2 text-xs sm:text-sm font-semibold text-slate-800 focus:border-[#157A6E] focus:outline-none">
+                        <option value="shanghai" data-i18n="opt_city_sh">Шанхай (上海)</option>
+                        <option value="harbin" data-i18n="opt_city_hrb">Харбин (哈尔滨)</option>
+                        <option value="heihe" data-i18n="opt_city_hek">Хэйхэ (黑河)</option>
+                        <option value="sanya" data-i18n="opt_city_sy">Санья (三亚)</option>
+                        <option value="other" data-i18n="opt_city_other">Другой город / обсудить заранее</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="modal-topic-select" class="block text-xs font-bold text-[#0F2438] mb-1" data-i18n="matcher_lbl_topic">Направление / профиль</label>
+                    <select id="modal-topic-select" onchange="syncModalToMatcher()" class="w-full rounded-xl border border-slate-300 bg-alabaster-50 px-3 py-2 text-xs sm:text-sm font-semibold text-slate-800 focus:border-[#157A6E] focus:outline-none">
+                        <option value="cardiovascular" data-i18n="opt_topic_cardio">Сердечно-сосудистое направление (心脑血管)</option>
+                        <option value="dentistry" data-i18n="opt_topic_dentistry">Стоматология (牙科)</option>
+                        <option value="ortho_rheuma" data-i18n="opt_topic_ortho">Ортопедия и ревматология (骨科/风湿)</option>
+                        <option value="checkup" data-i18n="opt_topic_checkup">Комплексное обследование (体检)</option>
+                        <option value="other_direction" data-i18n="opt_topic_other">Другое направление (уточнить возможность)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                <button type="button" id="modal-tab-telegram" onclick="openChannelModal('telegram')" class="py-2 px-3 rounded-xl text-xs font-bold border transition flex items-center justify-center gap-1.5 bg-[#229ED9] text-white border-[#229ED9]">
+                    <i class="fa-brands fa-telegram"></i>
+                    <span>Telegram</span>
+                </button>
+                <button type="button" id="modal-tab-whatsapp" onclick="openChannelModal('whatsapp')" class="py-2 px-3 rounded-xl text-xs font-bold border transition flex items-center justify-center gap-1.5 bg-alabaster-50 text-slate-700 border-slate-200 hover:border-[#25D366]">
+                    <i class="fa-brands fa-whatsapp"></i>
+                    <span>WhatsApp</span>
+                </button>
+                <button type="button" id="modal-tab-wechat" onclick="openChannelModal('wechat')" class="py-2 px-3 rounded-xl text-xs font-bold border transition flex items-center justify-center gap-1.5 bg-alabaster-50 text-slate-700 border-slate-200 hover:border-[#07C160]">
+                    <i class="fa-brands fa-weixin"></i>
+                    <span>WeChat</span>
+                </button>
+                <button type="button" id="modal-tab-max" onclick="openChannelModal('max')" class="py-2 px-3 rounded-xl text-xs font-bold border transition flex items-center justify-center gap-1.5 bg-alabaster-50 text-slate-700 border-slate-200 hover:border-[#2563EB]">
+                    <i class="fa-solid fa-comment-dots"></i>
+                    <span>MAX</span>
+                </button>
+            </div>
+
+            <!-- WeChat ID & QR Block -->
+            <div id="channel-wechat-panel" class="hidden rounded-2xl bg-jade-50 border border-[#157A6E]/25 p-4 space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                    <div>
+                        <div class="text-[11px] font-bold uppercase text-[#157A6E]" data-i18n="modal_wc_id_label">WeChat ID / 微信号</div>
+                        <div id="channel-wechat-id" class="text-base font-extrabold text-[#0F2438] select-all">LantingGuide</div>
+                    </div>
+                    <button type="button" onclick="copyWeChatHandle()" class="inline-flex items-center gap-1.5 bg-[#07C160] hover:bg-[#06a853] text-white text-xs font-bold px-3.5 py-2 rounded-xl transition">
+                        <i class="fa-regular fa-copy"></i>
+                        <span id="copy-wc-btn-label" data-i18n="btn_copy_id">Копировать ID</span>
+                    </button>
+                </div>
+                <div class="rounded-xl bg-white border border-slate-200 p-3 flex justify-center">
+                    <img src="./vx.png" alt="WeChat QR Code" class="w-100 h-100 object-contain">
+                </div>
+            </div>
+
+            <!-- MAX QR & Handle Block -->
+            <div id="channel-max-panel" class="hidden rounded-2xl bg-jade-50 border border-[#157A6E]/25 p-4 space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                    <div>
+                        <div class="text-[11px] font-bold uppercase text-[#157A6E]">MAX</div>
+                        <div id="channel-max-id" class="text-base font-extrabold text-[#0F2438] select-all">你的MAX账号或链接</div>
+                    </div>
+                    <button type="button" onclick="copyMaxHandle()" class="inline-flex items-center gap-1.5 bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold px-3.5 py-2 rounded-xl transition">
+                        <i class="fa-regular fa-copy"></i>
+                        <span id="copy-max-btn-label">Копировать</span>
+                    </button>
+                </div>
+                <div class="rounded-xl bg-white border border-slate-200 p-3 flex justify-center">
+                    <img src="./max.jpg" alt="MAX QR Code" class="w-100 h-100 object-contain">
+                </div>
+            </div>
+
+            <div class="rounded-2xl bg-alabaster-50 border border-slate-200 p-4 space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-bold text-[#0F2438]" data-i18n="modal_msg_label">Текст обращения</span>
+                    <button type="button" onclick="copyModalDraft()" class="inline-flex items-center gap-1 text-xs font-bold text-[#157A6E] hover:text-[#106157]">
+                        <i class="fa-regular fa-copy"></i>
+                        <span id="copy-modal-btn-label" data-i18n="btn_copy">Копировать</span>
+                    </button>
+                </div>
+                <pre id="channel-modal-msg" class="text-xs text-slate-700 whitespace-pre-wrap font-sans leading-relaxed"></pre>
+            </div>
+
+            <a id="channel-modal-link" href="https://t.me/LantingGuide" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 bg-[#0F2438] hover:bg-slatebrand-800 text-white font-bold py-3.5 px-4 rounded-xl text-sm transition">
+                <span id="channel-modal-link-label" data-i18n="modal_open_link">Перейти в мессенджер</span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+            </a>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            "use strict";
+
+            var activeLang = "ru";
+            var activeChannel = "telegram";
+
+            var I18N = {
+                ru: {
+                    page_title: "LantingGuide — информация о клиниках и помощь с записью в Китае",
+                    nav_advantages: "Преимущества",
+                    nav_process: "Этапы работы",
+                    nav_cities: "Города",
+                    nav_matcher: "Подбор и запрос",
+                    nav_scope: "Условия и дисклеймер",
+                    nav_contact_cta: "Консультация",
+
+                    hero_badge: "Немедицинская координация в Китае • 兰亭导医",
+                    hero_title: "Информация о клиниках Китая, помощь с записью и координация на месте",
+                    hero_lead: "Мы специализируемся на систематизации информации о клиниках Китая, помощи с записью на приём и координации общения для русскоязычных пациентов. Основной фокус — Шанхай (в особенности сердечно-сосудистое и другие профильные направления), северные города рядом с Россией — Харбин и Хэйхэ, а также южные города, такие как Санья. По другим направлениям свяжитесь с нами заранее — мы сообщим, сможем ли помочь.",
+                    hero_cta_primary: "Связаться для консультации",
+                    hero_cta_secondary: "Посмотреть города",
+
+                    hero_card_kicker: "НЕМЕДИЦИНСКАЯ КООРДИНАЦИЯ",
+                    hero_card_heading: "Информация, запись, перевод и сопровождение",
+                    hero_card_pt1: "Шанхай (сердечно-сосудистый профиль), а также Харбин и Хэйхэ по стоматологии, ортопедии, ревматологии и др.",
+                    hero_card_pt2: "Южные направления, включая Санья, а также предварительная консультация по другим запросам",
+
+                    adv_kicker: "Четыре преимущества координации",
+                    adv_title: "Организованная поддержка на каждом этапе",
+                    adv_subtitle: "Систематизация открытых данных о клиниках, согласование записи, русско-китайская коммуникация и прозрачное разделение оплат.",
+                    adv1_title: "Прозрачная информация и подбор отделений",
+                    adv1_desc: "Собираем и структурируем открытые сведения о больницах, профильных отделениях и необходимых документах до вашей поездки.",
+                    adv2_title: "Помощь с записью и подготовка к визиту",
+                    adv2_desc: "Помогаем согласовать запись через официальные каналы клиники и подготовить пакет выписок; финальное расписание утверждает больница.",
+                    adv3_title: "Русско-китайский перевод и сопровождение",
+                    adv3_desc: "Координируем перевод документов и сопровождение в клинике, помогая с языковым барьером и навигацией по маршруту.",
+                    adv4_title: "Чёткие границы услуг и раздельные расчёты",
+                    adv4_desc: "Работаем строго в рамках немедицинской координации. Оплата услуг LantingGuide рассчитывается отдельно от счетов больницы.",
+
+                    proc_kicker: "Схема координации (7 этапов)",
+                    proc_title: "От консультации до сопровождения после визита",
+                    proc_subtitle: "Последовательный организационный маршрут: от обсуждения запроса и перевода выписок до сопровождения на приёме и записи на повторный визит.",
+                    step1_title: "Обсуждение запроса",
+                    step1_desc: "Уточняем желаемый город, профильное направление, ориентировочные сроки поездки и объём организационной помощи.",
+                    step2_title: "Подготовка и перевод документов",
+                    step2_desc: "Помогаем систематизировать имеющиеся выписки и результаты обследований и перевести их на китайский язык.",
+                    step3_title: "Информация о клиниках и заявка на запись",
+                    step3_desc: "Предоставляем открытые сведения о больницах и отделениях и помогаем оформить заявку на запись на приём.",
+                    step4_title: "Информация о поездке и логистике",
+                    step4_desc: "Передаём памятку по документам, транспорту, правилам посещения клиники и практическим нюансам пребывания.",
+                    step5_title: "Навигация и ориентирование по прибытии",
+                    step5_desc: "Помогаем сориентироваться по прибытии в город и клинику, с регистратурой, талонами и порядком прохождения кабинетов.",
+                    step6_title: "Сопровождение и перевод на приёме",
+                    step6_desc: "Обеспечиваем русско-китайский перевод при общении в клинике, оформлении анализов и прямой оплате в кассу больницы.",
+                    step7_title: "Запись на повторный визит и передача материалов",
+                    step7_desc: "Помогаем получить и перевести итоговые выписки и результаты обследований на русский язык, а при необходимости — согласовать дату повторного визита.",
+                    step_tag_stage: "Этап координации",
+                    step_tag_final: "Этап 07 / 07 • Завершение маршрута",
+                    proc_notice: "Решение о приёме пациента, время записи и план лечения определяются исключительно клиникой. Медицинские услуги оплачиваются напрямую в клинику, стоимость координационного сопровождения согласовывается отдельно.",
+
+                    cities_kicker: "География координации",
+                    cities_title: "Шанхай, Харбин, Хэйхэ и Санья",
+                    cities_subtitle: "Нажмите «Консультация» на карточке города, чтобы сразу открыть окно обращения с выбранным направлением.",
+                    city_consult_btn: "Консультация",
+
+                    city_sh_tag: "Основной фокус",
+                    city_sh_name: "Шанхай (上海)",
+                    city_sh_desc: "Ключевое направление — координация информации о клиниках и запись по сердечно-сосудистому и другим профильным направлениям.",
+
+                    city_hrb_tag: "Северный узел",
+                    city_hrb_name: "Харбин (哈尔滨)",
+                    city_hrb_desc: "Крупный северный город рядом с Россией — подбор информации и запись в многопрофильные клиники (стоматология, ортопедия, ревматология и др.).",
+
+                    city_hek_tag: "Приграничный город",
+                    city_hek_name: "Хэйхэ (黑河)",
+                    city_hek_desc: "Удобный приграничный маршрут рядом с Благовещенском — помощь с записью на стоматологию, восстановительные программы и обследования.",
+
+                    city_sy_tag: "Южное направление",
+                    city_sy_name: "Санья (三亚)",
+                    city_sy_desc: "Южное приморское направление — помощь с информацией о клиниках, обследованиями и записью во время пребывания на острове.",
+
+                    matcher_kicker: "Интерактивный подбор",
+                    matcher_title: "Подбор направления и формирование черновика запроса",
+                    matcher_subtitle: "Выберите город, направление и удобный мессенджер, чтобы сразу получить готовый текст обращения и организационные рекомендации.",
+                    matcher_lbl_city: "Город",
+                    matcher_lbl_topic: "Направление / профиль",
+                    matcher_lbl_messenger: "Предпочтительный мессенджер",
+                    matcher_lbl_notes: "Дополнительные детали (по желанию)",
+                    matcher_notes_ph: "Например: примерные даты поездки, нужны ли перевод выписок и сопровождение...",
+                    matcher_nonmed_pill: "Без медицинских советов и диагнозов",
+                    matcher_summary_lbl: "Готовый черновик сообщения",
+                    btn_copy: "Копировать",
+                    btn_copied: "Скопировано",
+                    btn_copy_id: "Копировать ID",
+
+                    opt_city_sh: "Шанхай (上海)",
+                    opt_city_hrb: "Харбин (哈尔滨)",
+                    opt_city_hek: "Хэйхэ (黑河)",
+                    opt_city_sy: "Санья (三亚)",
+                    opt_city_other: "Другой город / обсудить заранее",
+
+                    opt_topic_cardio: "Сердечно-сосудистое направление (心脑血管)",
+                    opt_topic_dentistry: "Стоматология (牙科)",
+                    opt_topic_ortho: "Ортопедия и ревматология (骨科/风湿)",
+                    opt_topic_checkup: "Комплексное обследование (体检)",
+                    opt_topic_other: "Другое направление (уточнить возможность)",
+
+                    scope_kicker: "Границы услуг и отказ от гарантий",
+                    scope_title: "Объём услуг LantingGuide и информационный дисклеймер",
+                    scope_p1: "LantingGuide оказывает исключительно немедицинские информационные и организационные услуги: систематизацию информации о больницах и помощь с записью на приём, координацию перевода медицинских документов, общую организационную консультацию по поездке и сопровождение.",
+                    scope_p2: "LantingGuide не является медицинской организацией или врачом, не ставит диагнозы, не назначает обследования или лечение и не даёт медицинских рекомендаций. Мы не гарантируем медицинские результаты, сроки приёма или решение больницы о приёме пациента; все клинические решения принимаются выбранной больницей и лечащими врачами.",
+                    scope_p3: "Оплата медицинских услуг, анализов и обследований производится напрямую в больницу по её правилам и тарифам, отдельно от стоимости организационно-координационных услуг LantingGuide.",
+
+                    footer_note: "Немедицинская информационная и координационная поддержка. Оплата медицинских услуг производится напрямую в больницу.",
+                    footer_disclaimer: "Не является медицинской консультацией или гарантией приёма/результатов лечения.",
+
+                    modal_wc_id_label: "WeChat ID / 微信号",
+                    modal_msg_label: "Текст обращения",
+                    modal_open_link: "Перейти в мессенджер"
+                },
+
+                zh: {
+                    page_title: "LantingGuide — 中国医院信息与预约协助",
+                    nav_advantages: "四个优势",
+                    nav_process: "服务流程",
+                    nav_cities: "覆盖城市",
+                    nav_matcher: "需求匹配",
+                    nav_scope: "免责声明",
+                    nav_contact_cta: "立即咨询",
+
+                    hero_badge: "非医疗类信息整理与预约协助 • 兰亭导医",
+                    hero_title: "赴华医院信息整理、预约协助与就医沟通协调",
+                    hero_lead: "我们专注于为俄语患者提供中国医院信息整理、预约协助与就医过程沟通协调服务。重点覆盖上海（尤其是心血管等专科方向）、距离俄罗斯较近的哈尔滨、黑河等北方城市，以及三亚等南方城市。其他方向的需求，欢迎先与我们沟通，我们会告知是否可以协助。",
+                    hero_cta_primary: "立即咨询",
+                    hero_cta_secondary: "查看覆盖城市",
+
+                    hero_card_kicker: "非医疗协调服务",
+                    hero_card_heading: "信息整理、预约协助、翻译与陪同",
+                    hero_card_pt1: "上海（心血管等专科），以及哈尔滨、黑河等城市（牙科、骨科、风湿等方向）",
+                    hero_card_pt2: "三亚等南方城市按需协助，其他方向欢迎提前沟通确认",
+
+                    adv_kicker: "四个核心优势",
+                    adv_title: "清晰、透明的非医疗协调支持",
+                    adv_subtitle: "行前整理医院与科室信息、协助预约准备、俄中沟通翻译陪同，以及清晰的服务边界与费用独立。",
+                    adv1_title: "信息透明与科室匹配",
+                    adv1_desc: "行前协助整理公开医院与专科信息、就诊流程及常见准备材料，帮助您更清晰地了解与选择。",
+                    adv2_title: "预约协助与就诊前准备",
+                    adv2_desc: "协助对接官方预约渠道并梳理既有病历资料；具体接诊安排与号源时间由医院最终确定。",
+                    adv3_title: "俄中沟通翻译与现场陪同协调",
+                    adv3_desc: "提供资料翻译协调与到院陪同支持，帮助解决语言沟通与院内流程衔接，不替代医生作医疗判断。",
+                    adv4_title: "清晰服务边界与费用独立透明",
+                    adv4_desc: "严格定位为非医疗信息与预约协调服务；组织协调费用与院方医疗、检查费用完全分开结算。",
+
+                    proc_kicker: "服务流程示意图",
+                    proc_title: "服务流程：从咨询到复诊跟进",
+                    proc_subtitle: "从初步沟通需求到复诊预约与资料跟进，七个标准化协调步骤清晰透明。",
+                    step1_title: "需求沟通",
+                    step1_desc: "初步沟通意向城市、就诊科室方向、预计出行时间与协调需求，明确可协助范围。",
+                    step2_title: "资料整理与翻译",
+                    step2_desc: "协助梳理现有病历、检查报告与证件清单，并安排中俄双语文本翻译整理。",
+                    step3_title: "医院信息与预约申请",
+                    step3_desc: "提供相关医院及专科的公开信息参考，并协助提交官方渠道的门诊预约申请。",
+                    step4_title: "出行信息说明",
+                    step4_desc: "行前说明医院地址交通、就诊时间节点、院内缴费方式及随身材料准备清单。",
+                    step5_title: "抵达后就诊指引",
+                    step5_desc: "抵达后协助完成院内报到、取号分诊指引及各检查科室之间的动线衔接。",
+                    step6_title: "就诊陪同与翻译",
+                    step6_desc: "在就诊与检查环节提供现场中俄沟通翻译与陪同支持，保障信息准确传达。",
+                    step7_title: "复诊预约与资料跟进",
+                    step7_desc: "协助领取并翻译检查报告与出院/门诊小结为俄语版本，并按需协助预约复诊。",
+                    step_tag_stage: "标准化协调步骤",
+                    step_tag_final: "第 07 步 • 行程闭环跟进",
+                    proc_notice: "医院是否接诊、预约时间、诊疗方案均由医院决定。医疗费用直接支付医院，服务费另行约定。",
+
+                    cities_kicker: "重点城市方向",
+                    cities_title: "上海、哈尔滨、黑河与三亚",
+                    cities_subtitle: "点击任一城市卡片下方的“立即咨询”，即可直接打开对应城市的咨询窗口。",
+                    city_consult_btn: "立即咨询",
+
+                    city_sh_tag: "核心方向",
+                    city_sh_name: "上海 (Shanghai)",
+                    city_sh_desc: "重点覆盖上海心血管等专科医院信息整理、预约协助与到院翻译陪同协调。",
+
+                    city_hrb_tag: "北方枢纽",
+                    city_hrb_name: "哈尔滨 (Harbin)",
+                    city_hrb_desc: "距离俄罗斯较近的北方中心城市，可协助整理牙科、骨科、风湿等综合专科医院信息与预约。",
+
+                    city_hek_tag: "边境口岸",
+                    city_hek_name: "黑河 (Heihe)",
+                    city_hek_desc: "毗邻布拉戈维申斯克的边境城市，往来便捷，可按需协助牙科、康复及常规体检等信息与预约。",
+
+                    city_sy_tag: "南方城市",
+                    city_sy_name: "三亚 (Sanya)",
+                    city_sy_desc: "南方海滨城市，可配合旅居行程协助整理医院信息、体检及专科预约协调。",
+
+                    matcher_kicker: "需求与方向匹配",
+                    matcher_title: "选择城市与方向，生成咨询信息草稿",
+                    matcher_subtitle: "选择城市、方向与常用通讯软件，即可一键复制或发送准备好的咨询内容。",
+                    matcher_lbl_city: "意向城市",
+                    matcher_lbl_topic: "需求方向 / 专科",
+                    matcher_lbl_messenger: "偏好联系方式",
+                    matcher_lbl_notes: "补充说明（选填）",
+                    matcher_notes_ph: "例如：预计出行时间、是否需要病历翻译或陪同协助...",
+                    matcher_nonmed_pill: "仅作非医疗信息与预约协调",
+                    matcher_summary_lbl: "咨询草稿",
+                    btn_copy: "复制",
+                    btn_copied: "已复制",
+                    btn_copy_id: "复制 ID",
+
+                    opt_city_sh: "上海 (上海)",
+                    opt_city_hrb: "哈尔滨 (哈尔滨)",
+                    opt_city_hek: "黑河 (黑河)",
+                    opt_city_sy: "三亚 (三亚)",
+                    opt_city_other: "其他城市 / 先沟通确认",
+
+                    opt_topic_cardio: "心血管方向 (心脑血管)",
+                    opt_topic_dentistry: "牙科方向 (牙科)",
+                    opt_topic_ortho: "骨科与风湿方向 (骨科/风湿)",
+                    opt_topic_checkup: "综合体检方向 (体检)",
+                    opt_topic_other: "其他方向（先沟通是否可协助）",
+
+                    scope_kicker: "服务范围与免责声明",
+                    scope_title: "LantingGuide 服务边界与独立收费说明",
+                    scope_p1: "LantingGuide 仅提供非医疗类的医院信息整理、预约协助、医学资料翻译协调、出行流程沟通与陪同支持，不提供任何医疗诊断、治疗方案或用药建议。",
+                    scope_p2: "我们不是医疗机构或执业医师，不对治疗效果、康复结果或医院最终接诊安排作任何保证；所有临床诊断与医疗决策均由所选医院及医师负责。",
+                    scope_p3: "医院诊疗、检查及药品费用由患者直接向医院支付，与 LantingGuide 的信息及协调服务费用完全独立分开计算。",
+
+                    footer_note: "非医疗类医院信息整理与预约协助支持；医疗费用由医院直接收取。",
+                    footer_disclaimer: "非医疗建议，亦不保证医院接诊安排或诊疗结果。",
+
+                    modal_wc_id_label: "WeChat ID / 微信号",
+                    modal_msg_label: "咨询内容",
+                    modal_open_link: "前往联系"
+                },
+
+                en: {
+                    page_title: "LantingGuide — Hospital Information & Appointment Assistance in China",
+                    nav_advantages: "Advantages",
+                    nav_process: "Process",
+                    nav_cities: "Cities",
+                    nav_matcher: "Consultation Helper",
+                    nav_scope: "Scope & Disclaimer",
+                    nav_contact_cta: "Consult Now",
+
+                    hero_badge: "Non-Medical Coordination in China • 兰亭导医",
+                    hero_title: "Hospital Information, Appointment Assistance & Communication Coordination in China",
+                    hero_lead: "We specialize in compiling hospital information, assisting with appointment scheduling, and coordinating communication for Russian-speaking patients in China. Our primary focus covers Shanghai (especially cardiovascular and specialized departments), northern cities near Russia such as Harbin and Heihe, and southern cities such as Sanya. For other directions, please reach out in advance—we will let you know whether we can assist.",
+                    hero_cta_primary: "Consult Now",
+                    hero_cta_secondary: "View Cities",
+
+                    hero_card_kicker: "NON-MEDICAL COORDINATION",
+                    hero_card_heading: "Information, Booking, Translation & Accompaniment",
+                    hero_card_pt1: "Shanghai (cardiovascular focus), plus Harbin & Heihe for dentistry, orthopedics, rheumatology & more",
+                    hero_card_pt2: "Southern destinations including Sanya, plus prior availability review for other inquiries",
+
+                    adv_kicker: "Four Core Coordination Advantages",
+                    adv_title: "Structured Organizational Support at Every Step",
+                    adv_subtitle: "Clear hospital and department matching, appointment preparation, Russian-Chinese translation support, and transparent fee separation.",
+                    adv1_title: "Accurate Hospital & Department Information Matching",
+                    adv1_desc: "We organize publicly available details on hospitals, relevant departments, and required paperwork before your journey.",
+                    adv2_title: "Direct Appointment & Pre-Visit Preparation",
+                    adv2_desc: "We help coordinate appointment requests through official hospital channels and prepare your documents; final schedules rest with the hospital.",
+                    adv3_title: "On-Site & Remote Bilingual Communication Support",
+                    adv3_desc: "We coordinate document translation and on-site accompaniment to bridge language gaps without offering medical advice.",
+                    adv4_title: "Clear Non-Medical Boundaries & Fee Separation",
+                    adv4_desc: "Strictly non-medical coordination. LantingGuide service fees are completely separate from medical charges paid directly to the hospital.",
+
+                    proc_kicker: "Service Process (7 Steps)",
+                    proc_title: "Service Process: From Inquiry to Follow-Up",
+                    proc_subtitle: "A structured 7-step non-medical coordination flow from initial needs consultation to follow-up booking and records translation.",
+                    step1_title: "Needs Consultation",
+                    step1_desc: "We discuss your preferred city, specialty direction, approximate travel dates, and scope of coordination support.",
+                    step2_title: "Document Organization & Translation",
+                    step2_desc: "We help organize your existing medical records and test reports and arrange Russian-Chinese translation.",
+                    step3_title: "Hospital Info & Appointment Request",
+                    step3_desc: "We share relevant hospital and department information and assist with submitting appointment requests.",
+                    step4_title: "Travel & Logistics Briefing",
+                    step4_desc: "We provide a practical checklist covering documents, hospital directions, appointment timing, and payment logistics.",
+                    step5_title: "Arrival & Clinic Orientation",
+                    step5_desc: "Upon arrival, we help with hospital check-in, registration queues, and navigating departments smoothly.",
+                    step6_title: "On-Site Accompaniment & Interpretation",
+                    step6_desc: "We provide bilingual interpretation during consultations, diagnostic procedures, and direct hospital counter payments.",
+                    step7_title: "Follow-Up Booking & Records Follow-Through",
+                    step7_desc: "We help collect and translate discharge summaries and test results into Russian and assist with follow-up scheduling if needed.",
+                    step_tag_stage: "Coordination Step",
+                    step_tag_final: "Step 07 / 07 • Route Follow-Through",
+                    proc_notice: "Patient acceptance, appointment scheduling, and treatment plans are determined solely by the hospital. Medical fees are paid directly to the hospital; coordination service fees are agreed upon separately.",
+
+                    cities_kicker: "Key Cities & Directions",
+                    cities_title: "Shanghai, Harbin, Heihe & Sanya",
+                    cities_subtitle: "Click 'Consult Now' on any city card to open the interactive consultation dialog pre-filled with that destination.",
+                    city_consult_btn: "Consult Now",
+
+                    city_sh_tag: "Primary Focus",
+                    city_sh_name: "Shanghai (上海)",
+                    city_sh_desc: "Primary focus on cardiovascular and complex specialty hospital information and appointment coordination.",
+
+                    city_hrb_tag: "Northern Hub",
+                    city_hrb_name: "Harbin (哈尔滨)",
+                    city_hrb_desc: "Major northern hub near Russia — hospital info and booking assistance across dentistry, orthopedics, rheumatology, and more.",
+
+                    city_hek_tag: "Border City",
+                    city_hek_name: "Heihe (黑河)",
+                    city_hek_desc: "Convenient border access near Blagoveshchensk — coordination for dentistry, rehabilitation, and comprehensive checkups.",
+
+                    city_sy_tag: "Southern Coast",
+                    city_sy_name: "Sanya (三亚)",
+                    city_sy_desc: "Southern coastal wellness destination — hospital information, checkups, and appointment coordination during your stay.",
+
+                    matcher_kicker: "Interactive Consultation Helper",
+                    matcher_title: "Match Direction & Generate Inquiry Draft",
+                    matcher_subtitle: "Choose a city, specialty direction, and preferred messenger to generate a ready-to-copy inquiry message.",
+                    matcher_lbl_city: "City",
+                    matcher_lbl_topic: "Direction / Specialty",
+                    matcher_lbl_messenger: "Preferred Messenger",
+                    matcher_lbl_notes: "Additional Notes (Optional)",
+                    matcher_notes_ph: "For example: approximate travel dates, translation or accompaniment needs...",
+                    matcher_nonmed_pill: "Non-medical guidance only",
+                    matcher_summary_lbl: "Ready-to-Copy Inquiry Summary",
+                    btn_copy: "Copy",
+                    btn_copied: "Copied",
+                    btn_copy_id: "Copy ID",
+
+                    opt_city_sh: "Shanghai (上海)",
+                    opt_city_hrb: "Harbin (哈尔滨)",
+                    opt_city_hek: "Heihe (黑河)",
+                    opt_city_sy: "Sanya (三亚)",
+                    opt_city_other: "Other City / Discuss First",
+
+                    opt_topic_cardio: "Cardiovascular Direction (心脑血管)",
+                    opt_topic_dentistry: "Dentistry (牙科)",
+                    opt_topic_ortho: "Orthopedics & Rheumatology (骨科/风湿)",
+                    opt_topic_checkup: "Comprehensive Checkup (体检)",
+                    opt_topic_other: "Other Direction (Confirm Availability)",
+
+                    scope_kicker: "Service Scope & Disclaimer",
+                    scope_title: "LantingGuide Scope of Services & Fee Separation",
+                    scope_p1: "LantingGuide provides strictly non-medical information, translation, appointment scheduling, and accompaniment coordination services—never medical diagnosis, treatment plans, or clinical advice.",
+                    scope_p2: "We are not a medical institution or licensed physicians and do not guarantee medical outcomes, appointment slots, or hospital acceptance; all medical decisions are made solely by the chosen hospital and doctors.",
+                    scope_p3: "Hospital medical, diagnostic, and treatment fees are paid directly to the hospital and are completely separate from LantingGuide's coordination service fees.",
+
+                    footer_note: "Non-medical hospital information and appointment coordination. Medical fees are paid directly to the hospital.",
+                    footer_disclaimer: "Not medical advice or a guarantee of appointments or clinical outcomes.",
+
+                    modal_wc_id_label: "WeChat ID / 微信号",
+                    modal_msg_label: "Inquiry Message",
+                    modal_open_link: "Open Channel"
+                }
+            };
+
+            function getDict() {
+                return I18N[activeLang] || I18N.ru;
+            }
+
+            window.switchLanguage = function (lang) {
+                if (!I18N[lang]) return;
+                activeLang = lang;
+                document.documentElement.lang = lang === "zh" ? "zh-CN" : lang;
+
+                var dict = getDict();
+                if (dict.page_title) {
+                    document.title = dict.page_title;
+                }
+
+                var i18nNodes = document.querySelectorAll("[data-i18n]");
+                for (var i = 0; i < i18nNodes.length; i++) {
+                    var key = i18nNodes[i].getAttribute("data-i18n");
+                    if (Object.prototype.hasOwnProperty.call(dict, key)) {
+                        i18nNodes[i].textContent = dict[key];
+                    }
+                }
+
+                var phNodes = document.querySelectorAll("[data-i18n-placeholder]");
+                for (var j = 0; j < phNodes.length; j++) {
+                    var phKey = phNodes[j].getAttribute("data-i18n-placeholder");
+                    if (Object.prototype.hasOwnProperty.call(dict, phKey)) {
+                        phNodes[j].setAttribute("placeholder", dict[phKey]);
+                    }
+                }
+
+                var langs = ["ru", "zh", "en"];
+                for (var k = 0; k < langs.length; k++) {
+                    var btn = document.getElementById("lang-btn-" + langs[k]);
+                    if (btn) {
+                        if (langs[k] === lang) {
+                            btn.className = "px-2.5 py-1.5 rounded-lg text-xs font-bold transition bg-white text-[#0F2438] shadow-sm";
+                        } else {
+                            btn.className = "px-2.5 py-1.5 rounded-lg text-xs font-bold transition text-slate-600 hover:text-[#0F2438]";
+                        }
+                    }
+                }
+
+                window.updateMatcher();
+                var modal = document.getElementById("channel-modal");
+                if (modal && !modal.classList.contains("hidden")) {
+                    window.openChannelModal(activeChannel);
+                }
+            };
+
+            window.toggleMobileNav = function () {
+                var nav = document.getElementById("mobile-nav");
+                if (nav) nav.classList.toggle("hidden");
+            };
+
+            window.closeMobileNav = function () {
+                var nav = document.getElementById("mobile-nav");
+                if (nav) nav.classList.add("hidden");
+            };
+
+            window.openCityConsultation = function (cityValue) {
+                var citySelect = document.getElementById("matcher-city");
+                var topicSelect = document.getElementById("matcher-topic");
+                if (citySelect && cityValue) {
+                    citySelect.value = cityValue;
+                    if (topicSelect) {
+                        if (cityValue === "shanghai") {
+                            topicSelect.value = "cardiovascular";
+                        } else if (cityValue === "heihe") {
+                            topicSelect.value = "dentistry";
+                        } else if (cityValue === "harbin") {
+                            topicSelect.value = "ortho_rheuma";
+                        } else if (cityValue === "sanya") {
+                            topicSelect.value = "checkup";
+                        }
+                    }
+                    window.updateMatcher();
+                }
+                var msgSel = document.getElementById("matcher-messenger");
+                var chosen = msgSel ? msgSel.value : activeChannel;
+                window.openChannelModal(chosen);
+            };
+
+            window.openConsultModal = function () {
+                var msgSel = document.getElementById("matcher-messenger");
+                var chosen = msgSel ? msgSel.value : activeChannel;
+                window.openChannelModal(chosen);
+            };
+
+            window.syncModalToMatcher = function () {
+                var mCity = document.getElementById("modal-city-select");
+                var mTopic = document.getElementById("modal-topic-select");
+                var citySel = document.getElementById("matcher-city");
+                var topicSel = document.getElementById("matcher-topic");
+                if (mCity && citySel) citySel.value = mCity.value;
+                if (mTopic && topicSel) topicSel.value = mTopic.value;
+                window.updateMatcher();
+                window.openChannelModal(activeChannel);
+            };
+
+            window.updateMatcher = function () {
+                var citySel = document.getElementById("matcher-city");
+                var topicSel = document.getElementById("matcher-topic");
+                var msgSel = document.getElementById("matcher-messenger");
+                var notesEl = document.getElementById("matcher-notes");
+                var titleEl = document.getElementById("matcher-guidance-title");
+                var textEl = document.getElementById("matcher-guidance-text");
+                var listEl = document.getElementById("matcher-steps-list");
+                var outEl = document.getElementById("matcher-summary-output");
+
+                if (!citySel || !topicSel || !titleEl || !textEl || !listEl || !outEl) return;
+
+                var cityVal = citySel.value;
+                var topicVal = topicSel.value;
+                var msgVal = msgSel ? msgSel.value : "telegram";
+                var notesVal = notesEl ? notesEl.value.trim() : "";
+                var isWeChat = (msgVal === "wechat");
+
+                var cityLabel = citySel.options[citySel.selectedIndex] ? citySel.options[citySel.selectedIndex].text : cityVal;
+                var topicLabel = topicSel.options[topicSel.selectedIndex] ? topicSel.options[topicSel.selectedIndex].text : topicVal;
+                var msgLabel = (msgSel && msgSel.options[msgSel.selectedIndex]) ? msgSel.options[msgSel.selectedIndex].text : msgVal;
+
+                var gTitle = "";
+                var gText = "";
+                var steps = [];
+                var draft = "";
+
+                if (activeLang === "zh") {
+                    gTitle = "协调建议与准备步骤（非医疗建议）";
+                    if (topicVal === "other_direction" || (!isWeChat && cityVal === "other")) {
+                        gText = "您选择的城市或方向属于其他需求，建议先与我们沟通，由我们核实并告知是否可以协助整理信息与预约。";
+                    } else if (!isWeChat && cityVal === "shanghai" && topicVal === "cardiovascular") {
+                        gText = "上海心血管相关专科医院信息整理与预约协助是我们的重点方向；具体接诊安排与诊疗均由医院及执业医师负责。";
+                    } else {
+                        gText = "我们将根据您的需求核对医院信息整理与预约协助可行性，协调服务费与医院医疗费分开计算。";
+                    }
+                    steps = [
+                        "1. 梳理现有检查与病历资料，确认是否需要安排翻译。",
+                        "2. 沟通时间窗口，明确协调服务费与院方自费项目的分开说明。",
+                        "3. 确认医院预约与行程衔接安排（具体接诊由医院决定）。"
+                    ];
+                    draft = "您好，我想向 LantingGuide 咨询医院信息整理与预约协助：\n" +
+                        (!isWeChat ? "• 城市：" + cityLabel + "\n" : "") +
+                        "• 方向：" + topicLabel + "\n" +
+                        "• 联系渠道：" + msgLabel + "\n" +
+                        (notesVal ? "• 补充：" + notesVal + "\n" : "") +
+                        "（非医疗类信息与预约协调咨询）";
+                } else if (activeLang === "en") {
+                    gTitle = "Coordination Guidance & Preparation Steps";
+                    if (topicVal === "other_direction" || (!isWeChat && cityVal === "other")) {
+                        gText = "For other directions or cities, please contact us first so we can review your request and let you know whether we can assist.";
+                    } else if (!isWeChat && cityVal === "shanghai" && topicVal === "cardiovascular") {
+                        gText = "Cardiovascular hospital information and appointment support in Shanghai is our primary focus; clinical care and final scheduling remain with the hospital and physicians.";
+                    } else {
+                        gText = "We will review non-medical information and appointment support options for your request, with coordination fees separate from hospital charges.";
+                    }
+                    steps = [
+                        "1. Gather existing records/reports and note if translation is needed.",
+                        "2. Align on timing and separate coordination vs. hospital payment terms.",
+                        "3. Coordinate appointment inquiry and accompaniment details (hospital sets final schedule)."
+                    ];
+                    draft = "Hello LantingGuide, I would like to inquire about hospital information and appointment support in China:\n" +
+                        (!isWeChat ? "• City: " + cityLabel + "\n" : "") +
+                        "• Direction: " + topicLabel + "\n" +
+                        "• Preferred Messenger: " + msgLabel + "\n" +
+                        (notesVal ? "• Notes: " + notesVal + "\n" : "") +
+                        "(Non-medical coordination inquiry)";
+                } else {
+                    gTitle = "Организационные шаги и рекомендации по запросу";
+                    if (topicVal === "other_direction" || (!isWeChat && cityVal === "other")) {
+                        gText = "По другим направлениям или городам сначала свяжитесь с нами — мы сообщим, сможем ли помочь с информацией и записью.";
+                    } else if (!isWeChat && cityVal === "shanghai" && topicVal === "cardiovascular") {
+                        gText = "Сердечно-сосудистое направление в Шанхае — наш основной фокус; медицинские решения и расписание приёма определяет больница.";
+                    } else {
+                        gText = "Уточним возможности в рамках немедицинской координации; оплата клинике и координация разделены.";
+                    }
+                    steps = [
+                        "1. Подготовьте имеющиеся выписки и обследования, отметьте потребность в переводе.",
+                        "2. Согласуйте ориентировочные сроки и раздельный порядок расчётов.",
+                        "3. Уточните шаги записи и сопровождения (приём и сроки определяет клиника)."
+                    ];
+                    draft = "Здравствуйте, LantingGuide! Хочу уточнить информацию о клиниках в Китае и помощь с записью:\n" +
+                        (!isWeChat ? "• Город: " + cityLabel + "\n" : "") +
+                        "• Направление: " + topicLabel + "\n" +
+                        "• Мессенджер: " + msgLabel + "\n" +
+                        (notesVal ? "• Детали: " + notesVal + "\n" : "") +
+                        "(Запрос на немедицинскую информационную и организационную помощь)";
+                }
+
+                titleEl.textContent = gTitle;
+                textEl.textContent = gText;
+                listEl.innerHTML = "";
+                for (var s = 0; s < steps.length; s++) {
+                    var li = document.createElement("li");
+                    li.className = "flex items-start gap-2";
+                    var icon = document.createElement("i");
+                    icon.className = "fa-solid fa-check text-[#157A6E] mt-1 shrink-0 text-xs";
+                    var span = document.createElement("span");
+                    span.textContent = steps[s];
+                    li.appendChild(icon);
+                    li.appendChild(span);
+                    listEl.appendChild(li);
+                }
+
+                outEl.textContent = draft;
+            };
+
+            function copyPlainText(text, doneCallback) {
+                if (!text) return;
+                try {
+                    var ta = document.createElement("textarea");
+                    ta.value = text;
+                    ta.setAttribute("readonly", "");
+                    ta.style.position = "fixed";
+                    ta.style.opacity = "0";
+                    document.body.appendChild(ta);
+                    ta.select();
+                    document.execCommand("copy");
+                    document.body.removeChild(ta);
+                    if (typeof doneCallback === "function") doneCallback();
+                } catch (e) {
+                    // Ignore clipboard restrictions
+                }
+            }
+
+            window.copyMatcherSummary = function () {
+                var dict = getDict();
+                var outEl = document.getElementById("matcher-summary-output");
+                var lblEl = document.getElementById("copy-matcher-btn-label");
+                copyPlainText(outEl ? outEl.textContent : "", function () {
+                    if (lblEl) {
+                        lblEl.textContent = dict.btn_copied;
+                        setTimeout(function () {
+                            lblEl.textContent = dict.btn_copy;
+                        }, 1600);
+                    }
+                });
+            };
+
+            window.copyWeChatHandle = function () {
+                var dict = getDict();
+                var idEl = document.getElementById("channel-wechat-id");
+                var lblEl = document.getElementById("copy-wc-btn-label");
+                copyPlainText(idEl ? idEl.textContent.trim() : "LantingGuide", function () {
+                    if (lblEl) {
+                        lblEl.textContent = dict.btn_copied;
+                        setTimeout(function () {
+                            lblEl.textContent = dict.btn_copy_id;
+                        }, 1600);
+                    }
+                });
+            };
+
+            window.copyMaxHandle = function () {
+                var dict = getDict();
+                var idEl = document.getElementById("channel-max-id");
+                var lblEl = document.getElementById("copy-max-btn-label");
+                copyPlainText(idEl ? idEl.textContent.trim() : "", function () {
+                    if (lblEl) {
+                        lblEl.textContent = dict.btn_copied;
+                        setTimeout(function () {
+                            lblEl.textContent = dict.btn_copy;
+                        }, 1600);
+                    }
+                });
+            };
+
+            window.copyModalDraft = function () {
+                var dict = getDict();
+                var msgEl = document.getElementById("channel-modal-msg");
+                var lblEl = document.getElementById("copy-modal-btn-label");
+                copyPlainText(msgEl ? msgEl.textContent : "", function () {
+                    if (lblEl) {
+                        lblEl.textContent = dict.btn_copied;
+                        setTimeout(function () {
+                            lblEl.textContent = dict.btn_copy;
+                        }, 1600);
+                    }
+                });
+            };
+
+            window.openChannelModal = function (channel) {
+                activeChannel = channel || "telegram";
+                var dict = getDict();
+                var modal = document.getElementById("channel-modal");
+                var titleEl = document.getElementById("channel-modal-title");
+                var badgeEl = document.getElementById("channel-modal-badge");
+                var iconEl = document.getElementById("channel-modal-icon");
+                var wcPanel = document.getElementById("channel-wechat-panel");
+                var maxPanel = document.getElementById("channel-max-panel");
+                var msgEl = document.getElementById("channel-modal-msg");
+                var linkEl = document.getElementById("channel-modal-link");
+                var linkLblEl = document.getElementById("channel-modal-link-label");
+                var draftOut = document.getElementById("matcher-summary-output");
+
+                var citySel = document.getElementById("matcher-city");
+                var topicSel = document.getElementById("matcher-topic");
+                var msgSel = document.getElementById("matcher-messenger");
+                var mCity = document.getElementById("modal-city-select");
+                var mTopic = document.getElementById("modal-topic-select");
+
+                if (msgSel && msgSel.value !== activeChannel) {
+                    msgSel.value = activeChannel;
+                    window.updateMatcher();
+                }
+                if (mCity && citySel) {
+                    mCity.value = citySel.value;
+                    if (mCity.parentElement) {
+                        mCity.parentElement.classList.toggle("hidden", activeChannel === "wechat");
+                    }
+                }
+                if (mTopic && topicSel) mTopic.value = topicSel.value;
+
+                if (!modal || !titleEl || !badgeEl || !iconEl || !wcPanel || !msgEl || !linkEl || !linkLblEl) return;
+
+                var draftText = draftOut ? draftOut.textContent : "LantingGuide";
+                msgEl.textContent = draftText;
+                linkLblEl.textContent = dict.modal_open_link;
+
+                var tabs = ["telegram", "whatsapp", "wechat", "max"];
+                for (var t = 0; t < tabs.length; t++) {
+                    var tabEl = document.getElementById("modal-tab-" + tabs[t]);
+                    if (tabEl) {
+                        if (tabs[t] === activeChannel) {
+                            if (tabs[t] === "telegram") {
+                                tabEl.className = "py-2 px-3 rounded-xl text-xs font-bold border transition flex items-center justify-center gap-1.5 bg-[#229ED9] text-white border-[#229ED9]";
+                            } else if (tabs[t] === "whatsapp") {
+                                tabEl.className = "py-2 px-3 rounded-xl text-xs font-bold border transition flex items-center justify-center gap-1.5 bg-[#25D366] text-white border-[#25D366]";
+                            } else if (tabs[t] === "max") {
+                                tabEl.className = "py-2 px-3 rounded-xl text-xs font-bold border transition flex items-center justify-center gap-1.5 bg-[#2563EB] text-white border-[#2563EB]";
+                            } else {
+                                tabEl.className = "py-2 px-3 rounded-xl text-xs font-bold border transition flex items-center justify-center gap-1.5 bg-[#07C160] text-white border-[#07C160]";
+                            }
+                        } else {
+                            tabEl.className = "py-2 px-3 rounded-xl text-xs font-bold border transition flex items-center justify-center gap-1.5 bg-alabaster-50 text-slate-700 border-slate-200 hover:border-slate-400";
+                        }
+                    }
+                }
+
+                if (activeChannel === "wechat") {
+                    titleEl.textContent = "LantingGuide — WeChat / 微信";
+                    badgeEl.className = "w-11 h-11 rounded-xl bg-[#07C160] text-white flex items-center justify-center text-xl shrink-0";
+                    iconEl.className = "fa-brands fa-weixin";
+                    wcPanel.classList.remove("hidden");
+                    if (maxPanel) maxPanel.classList.add("hidden");
+                    linkEl.href = "#price-list";
+                    linkEl.removeAttribute("target");
+                    linkEl.onclick = function (ev) {
+                        ev.preventDefault();
+                        window.copyWeChatHandle();
+                    };
+                } else if (activeChannel === "whatsapp") {
+                    titleEl.textContent = "LantingGuide — WhatsApp";
+                    badgeEl.className = "w-11 h-11 rounded-xl bg-[#25D366] text-white flex items-center justify-center text-xl shrink-0";
+                    iconEl.className = "fa-brands fa-whatsapp";
+                    wcPanel.classList.add("hidden");
+                    if (maxPanel) maxPanel.classList.add("hidden");
+                    linkEl.href = "https://wa.me/79146188136?text=" + encodeURIComponent(draftText);
+                    linkEl.setAttribute("target", "_blank");
+                    linkEl.setAttribute("rel", "noopener noreferrer");
+                    linkEl.onclick = null;
+                } else if (activeChannel === "max") {
+                    titleEl.textContent = "LantingGuide — MAX";
+                    badgeEl.className = "w-11 h-11 rounded-xl bg-[#2563EB] text-white flex items-center justify-center text-xl shrink-0";
+                    iconEl.className = "fa-solid fa-comment-dots";
+                    wcPanel.classList.add("hidden");
+                    if (maxPanel) maxPanel.classList.remove("hidden");
+                    linkEl.href = "#price-list";
+                    linkEl.removeAttribute("target");
+                    linkEl.onclick = function (ev) {
+                        ev.preventDefault();
+                        window.copyMaxHandle();
+                    };
+                } else {
+                    titleEl.textContent = "LantingGuide — Telegram";
+                    badgeEl.className = "w-11 h-11 rounded-xl bg-[#229ED9] text-white flex items-center justify-center text-xl shrink-0";
+                    iconEl.className = "fa-brands fa-telegram";
+                    wcPanel.classList.add("hidden");
+                    if (maxPanel) maxPanel.classList.add("hidden");
+                    var tgMsg = draftText + (draftText ? "\n" : "") + "https://lantingguide.com";
+                    linkEl.href = "https://t.me/LantingGuide?text=" + encodeURIComponent(tgMsg);
+                    linkEl.setAttribute("target", "_blank");
+                    linkEl.setAttribute("rel", "noopener noreferrer");
+                    linkEl.onclick = null;
+                }
+
+                modal.classList.remove("hidden");
+            };
+
+            window.closeChannelModal = function () {
+                var modal = document.getElementById("channel-modal");
+                if (modal) modal.classList.add("hidden");
+            };
+
+            document.addEventListener("keydown", function (ev) {
+                if (ev.key === "Escape") {
+                    window.closeChannelModal();
+                    window.closeMobileNav();
+                }
+            });
+
+            var modalBackdrop = document.getElementById("channel-modal");
+            if (modalBackdrop) {
+                modalBackdrop.addEventListener("click", function (ev) {
+                    if (ev.target === modalBackdrop) {
+                        window.closeChannelModal();
+                    }
+                });
+            }
+
+            window.switchLanguage("ru");
+        })();
+    </script>
+</body>
+</html>
