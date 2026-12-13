@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Как записаться к врачу в Китае по паспорту: пошаговая инструкция — LantingGuide</title>
+    <meta name="description" content="Пошаговая инструкция для иностранных пациентов: карта пациента, способы записи, подготовка документов, оплата и визит в клинику Китая.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', '"Noto Sans SC"', 'sans-serif'],
+                    },
+                    colors: {
+                        slatebrand: {
+                            950: '#091726',
+                            900: '#0F2438',
+                            800: '#16324A',
+                            700: '#214768',
+                        },
+                        alabaster: {
+                            50: '#F7F9FB',
+                            100: '#EEF2F6',
+                        },
+                        jade: {
+                            50: '#EAF6F2',
+                            100: '#D0ECE3',
+                            500: '#157A6E',
+                            600: '#157A6E',
+                            700: '#106157',
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+</head>
+<body class="bg-alabaster-50 text-slate-800 antialiased selection:bg-jade-600 selection:text-white">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between py-3.5 gap-4">
+                <a href="/" class="shrink-0 inline-flex items-baseline text-2xl sm:text-[26px] font-bold tracking-tight select-none" aria-label="LantingGuide">
+                    <span class="text-[#0F2438]">Lanting</span><span class="text-[#157A6E]">Guide</span>
+                </a>
+
+                <nav class="hidden lg:flex items-center gap-6 text-sm font-semibold text-slate-600" aria-label="Primary Navigation">
+                    <a href="/#advantages" class="hover:text-[#157A6E] transition" data-i18n="nav_advantages">Преимущества</a>
+                    <a href="/#process" class="hover:text-[#157A6E] transition" data-i18n="nav_process">Этапы работы</a>
+                    <a href="/#cities" class="hover:text-[#157A6E] transition" data-i18n="nav_cities">Города</a>
+                    <a href="/#matcher" class="hover:text-[#157A6E] transition" data-i18n="nav_matcher">Подбор и запрос</a>
+                    <a href="/blog/" class="text-[#157A6E] font-bold transition" data-i18n="nav_blog">Блог</a>
+                    <a href="/#scope" class="hover:text-[#157A6E] transition" data-i18n="nav_scope">Условия и дисклеймер</a>
+                </nav>
+
+                <div class="flex items-center gap-2.5">
+                    <div class="inline-flex items-center bg-alabaster-100 p-1 rounded-xl border border-slate-200" role="group" aria-label="Language Switcher">
+                        <button type="button" id="lang-btn-ru" onclick="switchArticleLanguage('ru')" class="px-2.5 py-1.5 rounded-lg text-xs font-bold transition bg-white text-[#0F2438] shadow-sm">
+                            RU
+                        </button>
+                        <button type="button" id="lang-btn-zh" onclick="switchArticleLanguage('zh')" class="px-2.5 py-1.5 rounded-lg text-xs font-bold transition text-slate-600 hover:text-[#0F2438]">
+                            中文
+                        </button>
+                        <button type="button" id="lang-btn-en" onclick="switchArticleLanguage('en')" class="px-2.5 py-1.5 rounded-lg text-xs font-bold transition text-slate-600 hover:text-[#0F2438]">
+                            EN
+                        </button>
+                    </div>
+
+                    <a href="/#matcher" class="hidden sm:inline-flex items-center gap-1.5 bg-[#157A6E] hover:bg-[#106157] text-white text-xs font-bold px-3.5 py-2 rounded-xl transition shadow-sm">
+                        <i class="fa-regular fa-comment-dots"></i>
+                        <span data-i18n="nav_contact_cta">Консультация</span>
+                    </a>
+
+                    <button type="button" onclick="toggleMobileNav()" aria-label="Toggle Menu" class="lg:hidden p-2.5 rounded-xl text-slate-700 hover:bg-alabaster-100 transition">
+                        <i class="fa-solid fa-bars text-base"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="mobile-nav" class="hidden lg:hidden bg-white border-t border-slate-200/80 px-4 py-3 space-y-1">
+            <a href="/" onclick="closeMobileNav()" class="block px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-alabaster-50" data-i18n="nav_home">Главная</a>
+            <a href="/#advantages" onclick="closeMobileNav()" class="block px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-alabaster-50" data-i18n="nav_advantages">Преимущества</a>
+            <a href="/#process" onclick="closeMobileNav()" class="block px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-alabaster-50" data-i18n="nav_process">Этапы работы</a>
+            <a href="/#cities" onclick="closeMobileNav()" class="block px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-alabaster-50" data-i18n="nav_cities">Города</a>
+            <a href="/#matcher" onclick="closeMobileNav()" class="block px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-alabaster-50" data-i18n="nav_matcher">Подбор и запрос</a>
+            <a href="/blog/" onclick="closeMobileNav()" class="block px-3 py-2 rounded-xl text-sm font-bold text-[#157A6E] bg-jade-50" data-i18n="nav_blog">Блог</a>
+            <a href="/#scope" onclick="closeMobileNav()" class="block px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-alabaster-50" data-i18n="nav_scope">Условия и дисклеймер</a>
+        </div>
+    </header>
+
+    <main class="py-10 sm:py-14">
+        <article class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 bg-white rounded-3xl border border-slate-200/90 p-6 sm:p-10 shadow-sm space-y-6">
+            <div class="text-xs font-bold text-[#157A6E]">
+                <a href="/blog/" class="hover:underline" data-i18n="back_to_blog">← Вернуться в блог</a>
+            </div>
+
+            <h1 class="text-2xl sm:text-4xl font-extrabold text-[#0F2438] leading-tight" data-i18n="art_title">
+                Как записаться к врачу в Китае по паспорту: пошаговая инструкция
+            </h1>
+
+            <p class="text-sm sm:text-base text-slate-700 leading-relaxed" data-i18n="art_lead">
+                В китайских больницах всё начинается с регистрации. Для местных жителей это удостоверение личности, для иностранцев — паспорт. Ниже — порядок действий: от создания карты пациента до оплаты и получения результатов.
+            </p>
+
+            <div class="rounded-2xl bg-alabaster-50 border border-slate-200 p-4 text-xs sm:text-sm italic text-slate-600 leading-relaxed" data-i18n="art_top_disclaimer">
+                Статья носит информационный характер. LantingGuide не является медицинской организацией и не даёт медицинских рекомендаций. Решение о приёме принимает клиника.
+            </div>
+
+            <!-- Section 1 -->
+            <h2 class="text-xl sm:text-2xl font-extrabold text-[#0F2438] pt-2" data-i18n="h_card">
+                Почему всё начинается с карты пациента
+            </h2>
+            <p class="text-sm sm:text-base text-slate-700 leading-relaxed" data-i18n="p_card_1">
+                Китайская клиника привязывает все ваши записи, анализы, результаты и повторные визиты к одному номеру карты. Для этого вас регистрируют по документу, а у иностранцев это обычно паспорт или вид на жительство. Имя в системе должно полностью совпадать с написанием в паспорте.
+            </p>
+            <p class="text-sm sm:text-base text-slate-700 leading-relaxed" data-i18n="p_card_2">
+                Первый визит в большинстве больниц начинается с создания карты. Это можно сделать в приложении больницы, в терминале самообслуживания или у стойки регистрации с паспортом. Заполните имя, дату рождения, номер документа и контакты сразу и сохраните чек.
+            </p>
+
+            <!-- Section 2 -->
+            <h2 class="text-xl sm:text-2xl font-extrabold text-[#0F2438] pt-2" data-i18n="h_ways">
+                Как записаться: 4 способа
+            </h2>
+            <p class="text-sm sm:text-base text-slate-700 leading-relaxed" data-i18n="p_ways_intro">
+                Некоторые больницы позволяют записаться по паспорту онлайн, в других нужна живая регистрация. Поэтому пробуйте способы по порядку:
+            </p>
+            <ol class="list-decimal list-inside space-y-2 text-sm sm:text-base text-slate-700 leading-relaxed">
+                <li data-i18n="way_1">Приложение или мини-программа больницы. Часть клиник поддерживает паспорт, но не все.</li>
+                <li data-i18n="way_2">Окно регистрации в больнице. Возьмите паспорт и попросите сотрудников создать или найти вашу карту.</li>
+                <li data-i18n="way_3">Стойка информации. Помогает, если обычное окно не умеет вносить иностранные документы.</li>
+                <li data-i18n="way_4">Международный отдел. Подходит, если обычная регистрация не получилась или нужен английский язык.</li>
+            </ol>
+            <p class="text-sm sm:text-base text-slate-700 leading-relaxed" data-i18n="p_ways_note">
+                Если вас не смогли записать, это ещё не значит, что клиника не принимает иностранцев. Спросите, может ли другое окно создать карту или записать вас через международный отдел.
+            </p>
+
+            <div class="rounded-2xl bg-jade-50 border border-[#157A6E]/25 p-4 sm:p-5 space-y-1.5">
+                <div class="text-xs font-bold text-[#157A6E]" data-i18n="phrase_label">Полезная фраза для окна регистрации:</div>
+                <div class="text-base sm:text-lg font-extrabold text-[#0F2438]">我是外国人，没有中国身份证。可以用护照建档和挂号吗？</div>
+                <div class="text-xs text-slate-600">Wo shi waiguoren, meiyou Zhongguo shenfenzheng. Keyi yong huzhao jiandang he guahao ma?</div>
+                <div class="text-xs sm:text-sm text-slate-700 pt-1" data-i18n="phrase_translation">«Я иностранец, у меня нет китайского удостоверения. Можно создать карту и записаться по паспорту?»</div>
+            </div>
+
+            <!-- Section 3 -->
+            <h2 class="text-xl sm:text-2xl font-extrabold text-[#0F2438] pt-2" data-i18n="h_prep">
+                Что подготовить заранее
+            </h2>
+            <ul class="list-disc list-inside space-y-2 text-sm sm:text-base text-slate-700 leading-relaxed">
+                <li data-i18n="prep_1">Паспорт (оригинал, а не только фото).</li>
+                <li data-i18n="prep_2">Китайский номер телефона, если он есть: некоторые клиники присылают на него напоминания.</li>
+                <li data-i18n="prep_3">Адрес в Китае, название отеля или контакт, если попросят.</li>
+                <li data-i18n="prep_4">Способ оплаты (см. ниже).</li>
+                <li data-i18n="prep_5">Результаты прошлых анализов, список лекарств, аллергии и заметки о диагнозе, если они есть.</li>
+            </ul>
+            <p class="text-sm sm:text-base text-slate-700 leading-relaxed" data-i18n="p_prep_note">
+                Если документы на русском языке, имеет смысл заранее перевести их на китайский или английский: врач сможет работать с ними быстрее.
+            </p>
+
+            <!-- Section 4 -->
+            <h2 class="text-xl sm:text-2xl font-extrabold text-[#0F2438] pt-2" data-i18n="h_when">
+                Когда открывается запись
+            </h2>
+            <p class="text-sm sm:text-base text-slate-700 leading-relaxed" data-i18n="p_when">
+                Талоны на приём обычно открываются за 1–14 дней до визита. Это зависит от больницы и отделения, поэтому проверьте правила на сайте конкретной клиники. Перед поездкой посмотрите объявление об амбулаторном приёме или памятку для иностранных пациентов на сайте больницы: требования меняются.
+            </p>
+
+            <!-- Section 5 -->
+            <h2 class="text-xl sm:text-2xl font-extrabold text-[#0F2438] pt-2" data-i18n="h_day">
+                Как проходит день визита
+            </h2>
+            <ol class="list-decimal list-inside space-y-2 text-sm sm:text-base text-slate-700 leading-relaxed">
+                <li data-i18n="day_1">Приезжайте с оригиналом паспорта, чуть раньше назначенного времени.</li>
+                <li data-i18n="day_2">Создайте карту или подтвердите существующую, зарегистрируйтесь на приём.</li>
+                <li data-i18n="day_3">Дождитесь вызова и пройдите приём у врача.</li>
+                <li data-i18n="day_4">Оплатите приём и назначенные обследования.</li>
+                <li data-i18n="day_5">Пройдите обследования: для них часто нужно отдельно отметиться на этаже нужного отделения.</li>
+                <li data-i18n="day_6">Получите результаты или лекарства.</li>
+                <li data-i18n="day_7">Перед уходом уточните, как записаться на повторный визит.</li>
+            </ol>
+
+            <!-- Section 6 -->
+            <h2 class="text-xl sm:text-2xl font-extrabold text-[#0F2438] pt-2" data-i18n="h_pay">
+                Как платить
+            </h2>
+            <p class="text-sm sm:text-base text-slate-700 leading-relaxed" data-i18n="p_pay">
+                Большинство больниц принимают наличные, банковские карты, WeChat Pay и Alipay. Если у вас нет китайской медицинской страховки, вы платите самостоятельно. Некоторые международные отделения рассчитываются напрямую со страховыми компаниями, как правило, после предъявления полиса и гарантийного письма — этот вопрос нужно уточнять заранее. Все официальные чеки сохраняйте: они понадобятся для возмещения.
+            </p>
+
+            <!-- Section 7 -->
+            <h2 class="text-xl sm:text-2xl font-extrabold text-[#0F2438] pt-2" data-i18n="h_trouble">
+                Что делать, если не получилось записаться
+            </h2>
+            <ul class="list-disc list-inside space-y-2 text-sm sm:text-base text-slate-700 leading-relaxed">
+                <li data-i18n="tr_1">Не пытайтесь записываться в нескольких клиниках на один и тот же день: можно потерять время и деньги.</li>
+                <li data-i18n="tr_2">Позвоните или напишите в международный отдел и уточните доступные даты.</li>
+                <li data-i18n="tr_3">Уточните, какие документы потребуются, чтобы не ехать зря.</li>
+                <li data-i18n="tr_4">Если нужна помощь с языком, запись через международный отдел или сопровождение на приёме, обратитесь к нам.</li>
+            </ul>
+
+            <!-- Section 8: LantingGuide -->
+            <div class="mt-8 rounded-2xl bg-jade-50 border border-[#157A6E]/25 p-6 space-y-3">
+                <h2 class="text-lg sm:text-xl font-extrabold text-[#0F2438]" data-i18n="h_help">
+                    Как LantingGuide может помочь
+                </h2>
+                <p class="text-xs sm:text-sm text-slate-700 leading-relaxed" data-i18n="p_help">
+                    Мы не лечим и не даём медицинских советов. Мы помогаем с организационной частью: собираем публичную информацию о клинике, объясняем порядок записи, связываемся с международным отделом, переводим документы и сопровождаем на приёме как переводчик. Решение о приёме принимает клиника.
+                </p>
+                <p class="text-xs sm:text-sm font-bold text-[#0F2438] pt-1" data-i18n="contact_line">
+                    Написать нам: Telegram @YOUR_USERNAME · info@lantingguide.com
+                </p>
+                <p class="text-xs italic text-slate-500 pt-1" data-i18n="art_bottom_disclaimer">
+                    Не является медицинской услугой. Необходима консультация специалиста.
+                </p>
+            </div>
+        </article>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slatebrand-950 text-slate-300 border-t border-slatebrand-800 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+            <div class="space-y-1">
+                <p class="text-sm sm:text-base font-bold text-white" data-i18n="footer_brand">
+                    LantingGuide — информация о клиниках и помощь с записью в Китае
+                </p>
+                <p class="text-xs text-slate-400" data-i18n="footer_note">
+                    Немедицинская информационная и координационная поддержка. Оплата медицинских услуг производится напрямую в больницу.
+                </p>
+            </div>
+            <p class="text-xs text-slate-400 max-w-md leading-relaxed" data-i18n="footer_disclaimer">
+                Не является медицинской консультацией или гарантией приёма/результатов лечения.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        (function () {
+            "use strict";
+
+            var ARTICLE_I18N = {
+                ru: {
+                    page_title: "Как записаться к врачу в Китае по паспорту: пошаговая инструкция — LantingGuide",
+                    nav_home: "Главная",
+                    nav_advantages: "Преимущества",
+                    nav_process: "Этапы работы",
+                    nav_cities: "Города",
+                    nav_blog: "Блог",
+                    nav_matcher: "Подбор и запрос",
+                    nav_scope: "Условия и дисклеймер",
+                    nav_contact_cta: "Консультация",
+                    back_to_blog: "← Вернуться в блог",
+                    art_title: "Как записаться к врачу в Китае по паспорту: пошаговая инструкция",
+                    art_lead: "В китайских больницах всё начинается с регистрации. Для местных жителей это удостоверение личности, для иностранцев — паспорт. Ниже — порядок действий: от создания карты пациента до оплаты и получения результатов.",
+                    art_top_disclaimer: "Статья носит информационный характер. LantingGuide не является медицинской организацией и не даёт медицинских рекомендаций. Решение о приёме принимает клиника.",
+                    h_card: "Почему всё начинается с карты пациента",
+                    p_card_1: "Китайская клиника привязывает все ваши записи, анализы, результаты и повторные визиты к одному номеру карты. Для этого вас регистрируют по документу, а у иностранцев это обычно паспорт или вид на жительство. Имя в системе должно полностью совпадать с написанием в паспорте.",
+                    p_card_2: "Первый визит в большинстве больниц начинается с создания карты. Это можно сделать в приложении больницы, в терминале самообслуживания или у стойки регистрации с паспортом. Заполните имя, дату рождения, номер документа и контакты сразу и сохраните чек.",
+                    h_ways: "Как записаться: 4 способа",
+                    p_ways_intro: "Некоторые больницы позволяют записаться по паспорту онлайн, в других нужна живая регистрация. Поэтому пробуйте способы по порядку:",
+                    way_1: "Приложение или мини-программа больницы. Часть клиник поддерживает паспорт, но не все.",
+                    way_2: "Окно регистрации в больнице. Возьмите паспорт и попросите сотрудников создать или найти вашу карту.",
+                    way_3: "Стойка информации. Помогает, если обычное окно не умеет вносить иностранные документы.",
+                    way_4: "Международный отдел. Подходит, если обычная регистрация не получилась или нужен английский язык.",
+                    p_ways_note: "Если вас не смогли записать, это ещё не значит, что клиника не принимает иностранцев. Спросите, может ли другое окно создать карту или записать вас через международный отдел.",
+                    phrase_label: "Полезная фраза для окна регистрации:",
+                    phrase_translation: "«Я иностранец, у меня нет китайского удостоверения. Можно создать карту и записаться по паспорту?»",
+                    h_prep: "Что подготовить заранее",
+                    prep_1: "Паспорт (оригинал, а не только фото).",
+                    prep_2: "Китайский номер телефона, если он есть: некоторые клиники присылают на него напоминания.",
+                    prep_3: "Адрес в Китае, название отеля или контакт, если попросят.",
+                    prep_4: "Способ оплаты (см. ниже).",
+                    prep_5: "Результаты прошлых анализов, список лекарств, аллергии и заметки о диагнозе, если они есть.",
+                    p_prep_note: "Если документы на русском языке, имеет смысл заранее перевести их на китайский или английский: врач сможет работать с ними быстрее.",
+                    h_when: "Когда открывается запись",
+                    p_when: "Талоны на приём обычно открываются за 1–14 дней до визита. Это зависит от больницы и отделения, поэтому проверьте правила на сайте конкретной клиники. Перед поездкой посмотрите объявление об амбулаторном приёме или памятку для иностранных пациентов на сайте больницы: требования меняются.",
+                    h_day: "Как проходит день визита",
+                    day_1: "Приезжайте с оригиналом паспорта, чуть раньше назначенного времени.",
+                    day_2: "Создайте карту или подтвердите существующую, зарегистрируйтесь на приём.",
+                    day_3: "Дождитесь вызова и пройдите приём у врача.",
+                    day_4: "Оплатите приём и назначенные обследования.",
+                    day_5: "Пройдите обследования: для них часто нужно отдельно отметиться на этаже нужного отделения.",
+                    day_6: "Получите результаты или лекарства.",
+                    day_7: "Перед уходом уточните, как записаться на повторный визит.",
+                    h_pay: "Как платить",
+                    p_pay: "Большинство больниц принимают наличные, банковские карты, WeChat Pay и Alipay. Если у вас нет китайской медицинской страховки, вы платите самостоятельно. Некоторые международные отделения рассчитываются напрямую со страховыми компаниями, как правило, после предъявления полиса и гарантийного письма — этот вопрос нужно уточнять заранее. Все официальные чеки сохраняйте: они понадобятся для возмещения.",
+                    h_trouble: "Что делать, если не получилось записаться",
+                    tr_1: "Не пытайтесь записываться в нескольких клиниках на один и тот же день: можно потерять время и деньги.",
+                    tr_2: "Позвоните или напишите в международный отдел и уточните доступные даты.",
+                    tr_3: "Уточните, какие документы потребуются, чтобы не ехать зря.",
+                    tr_4: "Если нужна помощь с языком, запись через международный отдел или сопровождение на приёме, обратитесь к нам.",
+                    h_help: "Как LantingGuide может помочь",
+                    p_help: "Мы не лечим и не даём медицинских советов. Мы помогаем с организационной частью: собираем публичную информацию о клинике, объясняем порядок записи, связываемся с международным отделом, переводим документы и сопровождаем на приёме как переводчик. Решение о приёме принимает клиника.",
+                    contact_line: "Написать нам: Telegram @YOUR_USERNAME · info@lantingguide.com",
+                    art_bottom_disclaimer: "Не является медицинской услугой. Необходима консультация специалиста.",
+                    footer_brand: "LantingGuide — информация о клиниках и помощь с записью в Китае",
+                    footer_note: "Немедицинская информационная и координационная поддержка. Оплата медицинских услуг производится напрямую в больницу.",
+                    footer_disclaimer: "Не является медицинской консультацией или гарантией приёма/результатов лечения."
+                },
+                zh: {
+                    page_title: "外国人如何凭护照在中国医院挂号：分步指南 — LantingGuide",
+                    nav_home: "首页",
+                    nav_advantages: "四个优势",
+                    nav_process: "服务流程",
+                    nav_cities: "覆盖城市",
+                    nav_blog: "博客",
+                    nav_matcher: "需求匹配",
+                    nav_scope: "免责声明",
+                    nav_contact_cta: "立即咨询",
+                    back_to_blog: "← 返回博客列表",
+                    art_title: "外国人如何凭护照在中国医院挂号：分步指南",
+                    art_lead: "在中国的医院，一切都从登记开始。对本国居民是身份证，对外国人则是护照。下面按顺序说明：从建立就诊档案，到付款和领取结果。",
+                    art_top_disclaimer: "本文仅供信息参考。LantingGuide 不是医疗机构，不提供医疗建议。是否接诊由医院决定。",
+                    h_card: "为什么一切从就诊档案开始",
+                    p_card_1: "中国的医院把你所有的挂号、检查、结果和复诊记录，都关联在同一个就诊卡号下。登记要凭证件，外国人一般用护照或居留证件。系统中的姓名必须与护照上的拼写完全一致。",
+                    p_card_2: "大多数医院的首次就诊，都从建档开始。可以通过医院 App、自助机，或在挂号窗口出示护照办理。请当场填写姓名、出生日期、证件号和联系方式，并保存好单据。",
+                    h_ways: "怎么挂号：4 种方式",
+                    p_ways_intro: "有些医院允许用护照在线挂号，有些则要到现场办理。建议按下面的顺序尝试：",
+                    way_1: "医院的 App 或小程序。部分医院支持护照，但不是所有医院都支持。",
+                    way_2: "医院挂号窗口。带上护照，请工作人员帮你建档或查找档案。",
+                    way_3: "咨询台。如果普通窗口不能录入外国证件，可以请咨询台帮忙。",
+                    way_4: "国际医疗部。普通挂号办不成或者需要英语服务时，选这一项。",
+                    p_ways_note: "如果没能挂上号，并不代表这家医院不接待外国人。可以问问别的窗口能否建档，或者能否通过国际医疗部预约。",
+                    phrase_label: "挂号窗口常用的一句话：",
+                    phrase_translation: "“我是外国人，没有中国身份证。可以用护照建档和挂号吗？”",
+                    h_prep: "提前准备什么",
+                    prep_1: "护照原件（不能只带照片）。",
+                    prep_2: "中国手机号（如果有）：有些医院会往这个号码发提醒。",
+                    prep_3: "在中国的地址、酒店名称或联系人，如果医院要求填写。",
+                    prep_4: "付款方式（见下文）。",
+                    prep_5: "既往检查结果、用药清单、过敏情况和诊断记录（如果有）。",
+                    p_prep_note: "如果资料是俄语的，建议提前翻译成中文或英文，医生用起来更快。",
+                    h_when: "什么时候放号",
+                    p_when: "号源一般在就诊前 1–14 天开放，具体取决于医院和科室，请到该医院的官网查规则。出发前建议查看医院官网上的门诊公告，或面向外国患者的说明，因为规定会变。",
+                    h_day: "就诊当天的流程",
+                    day_1: "带着护照原件，比预约时间稍早到达。",
+                    day_2: "建档或确认已有档案，办理挂号。",
+                    day_3: "等候叫号，到诊室就诊。",
+                    day_4: "缴纳诊费和医生开具的检查费。",
+                    day_5: "做检查：做检查前常常要在对应科室的楼层再登记一次。",
+                    day_6: "领取结果或药品。",
+                    day_7: "离开前问清楚怎么预约复诊。",
+                    h_pay: "怎么付款",
+                    p_pay: "大多数医院接受现金、银行卡、微信支付和支付宝。如果你没有中国的医疗保险，要自己付费。有些国际医疗部可以和保险公司直接结算，一般需要出示保险单和担保函，这点要提前问清楚。所有正规单据都要保存好，之后申请报销时会用到。",
+                    h_trouble: "没挂上号怎么办",
+                    tr_1: "不要在同一天同时预约好几家医院，可能白白浪费时间和费用。",
+                    tr_2: "打电话或写信给国际医疗部，问清有哪些可预约的日期。",
+                    tr_3: "问清需要哪些资料，免得白跑一趟。",
+                    tr_4: "如果需要语言帮助、通过国际医疗部预约，或者就诊陪同，可以联系我们。",
+                    h_help: "LantingGuide 能做什么",
+                    p_help: "我们不治疗，也不提供医疗建议。我们协助处理组织方面的事务：整理医院的公开信息，说明预约流程，联系国际医疗部，翻译文件，并在就诊时担任口译陪同。是否接诊由医院决定。",
+                    contact_line: "联系我们：Telegram @YOUR_USERNAME · info@lantingguide.com",
+                    art_bottom_disclaimer: "本文不构成医疗服务。请咨询专业人员。",
+                    footer_brand: "LantingGuide — 中国医院信息与预约协助",
+                    footer_note: "非医疗类医院信息整理与预约协助支持；医疗费用由医院直接收取。",
+                    footer_disclaimer: "非医疗建议，亦不保证医院接诊安排或诊疗结果。"
+                },
+                en: {
+                    page_title: "How to Book a Doctor's Appointment in China with a Passport: Step by Step — LantingGuide",
+                    nav_home: "Home",
+                    nav_advantages: "Advantages",
+                    nav_process: "Process",
+                    nav_cities: "Cities",
+                    nav_blog: "Blog",
+                    nav_matcher: "Consultation Helper",
+                    nav_scope: "Scope & Disclaimer",
+                    nav_contact_cta: "Consult Now",
+                    back_to_blog: "← Back to Blog",
+                    art_title: "How to Book a Doctor's Appointment in China with a Passport: Step by Step",
+                    art_lead: "In Chinese hospitals, everything starts with registration. For local residents that means an ID card; for foreigners, it is a passport. Below is the process, from creating a patient file to paying and collecting your results.",
+                    art_top_disclaimer: "This article is for information only. LantingGuide is not a medical organization and does not give medical advice. The hospital decides whether to accept you as a patient.",
+                    h_card: "Why everything starts with a patient file",
+                    p_card_1: "A Chinese hospital links all your appointments, tests, results and follow-up visits to a single patient card number. You are registered using an ID document, which for foreigners is usually a passport or a residence permit. The name in the system must match the spelling in your passport exactly.",
+                    p_card_2: "At most hospitals, your first visit begins with creating the file. You can do this in the hospital's app, at a self-service kiosk, or at the registration desk with your passport. Fill in your name, date of birth, document number and contact details right away, and keep the receipt.",
+                    h_ways: "How to book: 4 ways",
+                    p_ways_intro: "Some hospitals let you book online with a passport; others require in-person registration. Try these in order:",
+                    way_1: "The hospital's app or mini-program. Some hospitals support passports, but not all.",
+                    way_2: "The hospital registration window. Bring your passport and ask staff to create or find your file.",
+                    way_3: "The information desk. This helps if the regular window cannot enter foreign documents.",
+                    way_4: "The international department. A good option if regular registration did not work or you need English.",
+                    p_ways_note: "If you could not be booked, that does not necessarily mean the hospital does not accept foreigners. Ask whether another window can create your file, or whether the international department can book you in.",
+                    phrase_label: "A useful phrase for the registration window:",
+                    phrase_translation: "\"I'm a foreigner and I don't have a Chinese ID card. Can I create a file and register with my passport?\"",
+                    h_prep: "What to prepare in advance",
+                    prep_1: "Your passport (the original, not just a photo).",
+                    prep_2: "A Chinese phone number, if you have one: some hospitals send reminders to it.",
+                    prep_3: "An address in China, hotel name or contact, if asked.",
+                    prep_4: "A payment method (see below).",
+                    prep_5: "Previous test results, a list of medications, allergies and notes on any diagnosis, if you have them.",
+                    p_prep_note: "If your documents are in Russian, it is worth translating them into Chinese or English beforehand so the doctor can work with them faster.",
+                    h_when: "When booking opens",
+                    p_when: "Appointment slots usually open 1 to 14 days before the visit. This depends on the hospital and department, so check the rules on that hospital's website. Before you travel, look at the hospital's outpatient notice or its guide for international patients, because requirements change.",
+                    h_day: "What the day of the visit looks like",
+                    day_1: "Arrive with your original passport, a little before the scheduled time.",
+                    day_2: "Create your file or confirm an existing one, and register for the appointment.",
+                    day_3: "Wait to be called and see the doctor.",
+                    day_4: "Pay for the consultation and any tests ordered.",
+                    day_5: "Have the tests done: you often need to check in again on the floor of the relevant department.",
+                    day_6: "Collect your results or medication.",
+                    day_7: "Before leaving, ask how to book a follow-up visit.",
+                    h_pay: "How to pay",
+                    p_pay: "Most hospitals accept cash, bank cards, WeChat Pay and Alipay. If you do not have Chinese health insurance, you pay yourself. Some international departments bill insurers directly, usually after you show your policy and a guarantee letter, so ask about this in advance. Keep all official receipts: you will need them for reimbursement.",
+                    h_trouble: "What to do if you could not book",
+                    tr_1: "Do not try to book at several hospitals for the same day: you may lose time and money.",
+                    tr_2: "Call or write to the international department and ask about available dates.",
+                    tr_3: "Ask which documents are required, so you do not make a wasted trip.",
+                    tr_4: "If you need help with language, booking through the international department, or an interpreter at the appointment, contact us.",
+                    h_help: "How LantingGuide can help",
+                    p_help: "We do not treat patients or give medical advice. We help with the organizational side: we collect public information about the hospital, explain the booking process, contact the international department, translate documents and accompany you to the appointment as an interpreter. The hospital decides whether to accept you.",
+                    contact_line: "Contact us: Telegram @YOUR_USERNAME · info@lantingguide.com",
+                    art_bottom_disclaimer: "Not a medical service. Consult a specialist.",
+                    footer_brand: "LantingGuide — Hospital Information & Appointment Assistance in China",
+                    footer_note: "Non-medical hospital information and appointment coordination. Medical fees are paid directly to the hospital.",
+                    footer_disclaimer: "Not medical advice or a guarantee of appointments or clinical outcomes."
+                }
+            };
+
+            window.switchArticleLanguage = function (lang) {
+                var dict = ARTICLE_I18N[lang];
+                if (!dict) return;
+                document.documentElement.lang = lang === "zh" ? "zh-CN" : lang;
+                if (dict.page_title) document.title = dict.page_title;
+
+                var nodes = document.querySelectorAll("[data-i18n]");
+                for (var i = 0; i < nodes.length; i++) {
+                    var key = nodes[i].getAttribute("data-i18n");
+                    if (Object.prototype.hasOwnProperty.call(dict, key)) {
+                        nodes[i].textContent = dict[key];
+                    }
+                }
+
+                var langs = ["ru", "zh", "en"];
+                for (var j = 0; j < langs.length; j++) {
+                    var btn = document.getElementById("lang-btn-" + langs[j]);
+                    if (btn) {
+                        if (langs[j] === lang) {
+                            btn.className = "px-2.5 py-1.5 rounded-lg text-xs font-bold transition bg-white text-[#0F2438] shadow-sm";
+                        } else {
+                            btn.className = "px-2.5 py-1.5 rounded-lg text-xs font-bold transition text-slate-600 hover:text-[#0F2438]";
+                        }
+                    }
+                }
+            };
+
+            window.toggleMobileNav = function () {
+                var nav = document.getElementById("mobile-nav");
+                if (nav) nav.classList.toggle("hidden");
+            };
+
+            window.closeMobileNav = function () {
+                var nav = document.getElementById("mobile-nav");
+                if (nav) nav.classList.add("hidden");
+            };
+
+            window.switchArticleLanguage("ru");
+        })();
+    </script>
+</body>
+</html>
