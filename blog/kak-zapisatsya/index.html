@@ -425,6 +425,7 @@
 
             window.switchArticleLanguage = function (lang) {
                 var dict = ARTICLE_I18N[lang];
+                try { localStorage.setItem("lg_lang", lang); } catch (e) {}
                 if (!dict) return;
                 document.documentElement.lang = lang === "zh" ? "zh-CN" : lang;
                 if (dict.page_title) document.title = dict.page_title;
@@ -460,7 +461,9 @@
                 if (nav) nav.classList.add("hidden");
             };
 
-            window.switchArticleLanguage("ru");
+            var savedLang = null;
+            try { savedLang = localStorage.getItem("lg_lang"); } catch (e) {}
+            window.switchArticleLanguage(savedLang || "ru");
         })();
     </script>
 </body>

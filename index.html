@@ -1171,6 +1171,7 @@
 
             window.switchLanguage = function (lang) {
                 if (!I18N[lang]) return;
+                try { localStorage.setItem("lg_lang", lang); } catch (e) {}
                 activeLang = lang;
                 document.documentElement.lang = lang === "zh" ? "zh-CN" : lang;
 
@@ -1574,7 +1575,9 @@
                 });
             }
 
-            window.switchLanguage("ru");
+            var savedLang = null;
+            try { savedLang = localStorage.getItem("lg_lang"); } catch (e) {}
+            window.switchLanguage(savedLang || "ru");
         })();
     </script>
 </body>
