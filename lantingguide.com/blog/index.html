@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Блог — LantingGuide | Информация о клиниках и помощь с записью в Китае</title>
+    <meta name="description" content="Статьи и практические инструкции о записи к врачу в Китае по паспорту, подготовке документов, оплате и визите в клинику.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', '"Noto Sans SC"', 'sans-serif'],
+                    },
+                    colors: {
+                        slatebrand: {
+                            950: '#091726',
+                            900: '#0F2438',
+                            800: '#16324A',
+                            700: '#214768',
+                        },
+                        alabaster: {
+                            50: '#F7F9FB',
+                            100: '#EEF2F6',
+                        },
+                        jade: {
+                            50: '#EAF6F2',
+                            100: '#D0ECE3',
+                            500: '#157A6E',
+                            600: '#157A6E',
+                            700: '#106157',
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        .hero-surface {
+            background-color: #0F2438;
+            background-image:
+                radial-gradient(at 88% 14%, rgba(21, 122, 110, 0.28) 0px, transparent 52%),
+                radial-gradient(at 15% 85%, rgba(33, 71, 104, 0.22) 0px, transparent 48%),
+                linear-gradient(160deg, #0F2438 0%, #16324A 60%, #0D2032 100%);
+        }
+        .editorial-card {
+            transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+        }
+        .editorial-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 28px -12px rgba(15, 36, 56, 0.14);
+        }
+    </style>
+</head>
+<body class="bg-alabaster-50 text-slate-800 antialiased selection:bg-jade-600 selection:text-white">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between py-3.5 gap-4">
+                <a href="/" class="shrink-0 inline-flex items-baseline text-2xl sm:text-[26px] font-bold tracking-tight select-none" aria-label="LantingGuide">
+                    <span class="text-[#0F2438]">Lanting</span><span class="text-[#157A6E]">Guide</span>
+                </a>
+
+                <nav class="hidden lg:flex items-center gap-6 text-sm font-semibold text-slate-600" aria-label="Primary Navigation">
+                    <a href="/#advantages" class="hover:text-[#157A6E] transition" data-i18n="nav_advantages">Преимущества</a>
+                    <a href="/#process" class="hover:text-[#157A6E] transition" data-i18n="nav_process">Этапы работы</a>
+                    <a href="/#cities" class="hover:text-[#157A6E] transition" data-i18n="nav_cities">Города</a>
+                    <a href="/#matcher" class="hover:text-[#157A6E] transition" data-i18n="nav_matcher">Подбор и запрос</a>
+                    <a href="/blog/" class="text-[#157A6E] font-bold transition" data-i18n="nav_blog">Блог</a>
+                    <a href="/#scope" class="hover:text-[#157A6E] transition" data-i18n="nav_scope">Условия и дисклеймер</a>
+                </nav>
+
+                <div class="flex items-center gap-2.5">
+                    <div class="inline-flex items-center bg-alabaster-100 p-1 rounded-xl border border-slate-200" role="group" aria-label="Language Switcher">
+                        <button type="button" id="lang-btn-ru" onclick="switchBlogLanguage('ru')" class="px-2.5 py-1.5 rounded-lg text-xs font-bold transition bg-white text-[#0F2438] shadow-sm">
+                            RU
+                        </button>
+                        <button type="button" id="lang-btn-zh" onclick="switchBlogLanguage('zh')" class="px-2.5 py-1.5 rounded-lg text-xs font-bold transition text-slate-600 hover:text-[#0F2438]">
+                            中文
+                        </button>
+                        <button type="button" id="lang-btn-en" onclick="switchBlogLanguage('en')" class="px-2.5 py-1.5 rounded-lg text-xs font-bold transition text-slate-600 hover:text-[#0F2438]">
+                            EN
+                        </button>
+                    </div>
+
+                    <a href="/#matcher" class="hidden sm:inline-flex items-center gap-1.5 bg-[#157A6E] hover:bg-[#106157] text-white text-xs font-bold px-3.5 py-2 rounded-xl transition shadow-sm">
+                        <i class="fa-regular fa-comment-dots"></i>
+                        <span data-i18n="nav_contact_cta">Консультация</span>
+                    </a>
+
+                    <button type="button" onclick="toggleMobileNav()" aria-label="Toggle Menu" class="lg:hidden p-2.5 rounded-xl text-slate-700 hover:bg-alabaster-100 transition">
+                        <i class="fa-solid fa-bars text-base"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="mobile-nav" class="hidden lg:hidden bg-white border-t border-slate-200/80 px-4 py-3 space-y-1">
+            <a href="/" onclick="closeMobileNav()" class="block px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-alabaster-50" data-i18n="nav_home">Главная</a>
+            <a href="/#advantages" onclick="closeMobileNav()" class="block px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-alabaster-50" data-i18n="nav_advantages">Преимущества</a>
+            <a href="/#process" onclick="closeMobileNav()" class="block px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-alabaster-50" data-i18n="nav_process">Этапы работы</a>
+            <a href="/#cities" onclick="closeMobileNav()" class="block px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-alabaster-50" data-i18n="nav_cities">Города</a>
+            <a href="/#matcher" onclick="closeMobileNav()" class="block px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-alabaster-50" data-i18n="nav_matcher">Подбор и запрос</a>
+            <a href="/blog/" onclick="closeMobileNav()" class="block px-3 py-2 rounded-xl text-sm font-bold text-[#157A6E] bg-jade-50" data-i18n="nav_blog">Блог</a>
+            <a href="/#scope" onclick="closeMobileNav()" class="block px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-alabaster-50" data-i18n="nav_scope">Условия и дисклеймер</a>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero-surface text-white py-12 sm:py-16 border-b border-slatebrand-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="inline-flex items-center gap-2 bg-white/10 border border-white/15 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium text-emerald-200 mb-4">
+                    <span class="w-2 h-2 rounded-full bg-[#157A6E]"></span>
+                    <span data-i18n="blog_badge">Блог LantingGuide • 兰亭导医</span>
+                </div>
+                <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight" data-i18n="blog_title">Полезные материалы о поездке в клиники Китая</h1>
+                <p class="text-slate-200 mt-3 max-w-3xl text-sm sm:text-base leading-relaxed" data-i18n="blog_subtitle">
+                    Разбираем организационные шаги перед поездкой, карту пациента, способы записи по паспорту, оплату и формат немедицинской координации.
+                </p>
+            </div>
+        </section>
+
+        <section class="py-14 lg:py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <article class="rounded-3xl bg-white border border-slate-200/90 p-6 flex flex-col justify-between shadow-sm editorial-card">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 text-xs font-semibold text-[#157A6E] mb-3">
+                                <span data-i18n="post1_tag">Пошаговая инструкция</span>
+                                <span class="text-slate-400" data-i18n="post1_date">13 декабря 2026</span>
+                            </div>
+                            <h2 class="text-lg font-extrabold text-[#0F2438] leading-snug mb-3">
+                                <a href="/blog/kak-zapisatsya/" class="hover:text-[#157A6E] transition" data-i18n="post1_title">
+                                    Как записаться к врачу в Китае по паспорту: пошаговая инструкция
+                                </a>
+                            </h2>
+                            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-5" data-i18n="post1_desc">
+                                От создания карты пациента и 4 способов записи до подготовки документов, дня визита, оплаты и действий при нехватке талонов.
+                            </p>
+                        </div>
+                        <a href="/blog/kak-zapisatsya/" class="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-[#157A6E] hover:text-[#106157]">
+                            <span data-i18n="read_more">Читать статью</span>
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </a>
+                    </article>
+                </div>
+
+                <div class="mt-12 rounded-2xl bg-white border-l-4 border-[#157A6E] border-y border-r border-slate-200/90 p-5 sm:p-6 shadow-sm">
+                    <p class="text-xs sm:text-sm text-slate-700 leading-relaxed" data-i18n="blog_notice">
+                        Статья носит информационный характер. LantingGuide не является медицинской организацией и не даёт медицинских рекомендаций. Решение о приёме принимает клиника.
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-slatebrand-950 text-slate-300 border-t border-slatebrand-800 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+            <div class="space-y-1">
+                <p class="text-sm sm:text-base font-bold text-white" data-i18n="footer_brand">
+                    LantingGuide — информация о клиниках и помощь с записью в Китае
+                </p>
+                <p class="text-xs text-slate-400" data-i18n="footer_note">
+                    Немедицинская информационная и координационная поддержка. Оплата медицинских услуг производится напрямую в больницу.
+                </p>
+            </div>
+            <p class="text-xs text-slate-400 max-w-md leading-relaxed" data-i18n="footer_disclaimer">
+                Не является медицинской консультацией или гарантией приёма/результатов лечения.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        (function () {
+            "use strict";
+
+            var BLOG_I18N = {
+                ru: {
+                    page_title: "Блог — LantingGuide | Информация о клиниках и помощь с записью в Китае",
+                    nav_home: "Главная",
+                    nav_advantages: "Преимущества",
+                    nav_process: "Этапы работы",
+                    nav_cities: "Города",
+                    nav_blog: "Блог",
+                    nav_matcher: "Подбор и запрос",
+                    nav_scope: "Условия и дисклеймер",
+                    nav_contact_cta: "Консультация",
+                    blog_badge: "Блог LantingGuide • 兰亭导医",
+                    blog_title: "Полезные материалы о поездке в клиники Китая",
+                    blog_subtitle: "Разбираем организационные шаги перед поездкой, карту пациента, способы записи по паспорту, оплату и формат немедицинской координации.",
+                    post1_tag: "Пошаговая инструкция",
+                    post1_date: "13 декабря 2026",
+                    post1_title: "Как записаться к врачу в Китае по паспорту: пошаговая инструкция",
+                    post1_desc: "От создания карты пациента и 4 способов записи до подготовки документов, дня визита, оплаты и действий при нехватке талонов.",
+                    read_more: "Читать статью",
+                    blog_notice: "Статья носит информационный характер. LantingGuide не является медицинской организацией и не даёт медицинских рекомендаций. Решение о приёме принимает клиника.",
+                    footer_brand: "LantingGuide — информация о клиниках и помощь с записью в Китае",
+                    footer_note: "Немедицинская информационная и координационная поддержка. Оплата медицинских услуг производится напрямую в больницу.",
+                    footer_disclaimer: "Не является медицинской консультацией или гарантией приёма/результатов лечения."
+                },
+                zh: {
+                    page_title: "博客 — LantingGuide | 中国医院信息与预约协助",
+                    nav_home: "首页",
+                    nav_advantages: "四个优势",
+                    nav_process: "服务流程",
+                    nav_cities: "覆盖城市",
+                    nav_blog: "博客",
+                    nav_matcher: "需求匹配",
+                    nav_scope: "免责声明",
+                    nav_contact_cta: "立即咨询",
+                    blog_badge: "LantingGuide 博客 • 兰亭导医",
+                    blog_title: "赴华就医信息整理与预约准备指南",
+                    blog_subtitle: "梳理就诊档案与护照建档、4 种挂号方式、行前资料准备、就诊与付款流程，以及非医疗协调服务边界。",
+                    post1_tag: "分步指南",
+                    post1_date: "2026年12月13日",
+                    post1_title: "外国人如何凭护照在中国医院挂号：分步指南",
+                    post1_desc: "从建立就诊档案与 4 种挂号方式，到行前准备、放号时间、就诊当天流程、付款与没挂上号时的应对建议。",
+                    read_more: "阅读全文",
+                    blog_notice: "本文仅供信息参考。LantingGuide 不是医疗机构，不提供医疗建议。是否接诊由医院决定。",
+                    footer_brand: "LantingGuide — 中国医院信息与预约协助",
+                    footer_note: "非医疗类医院信息整理与预约协助支持；医疗费用由医院直接收取。",
+                    footer_disclaimer: "非医疗建议，亦不保证医院接诊安排或诊疗结果。"
+                },
+                en: {
+                    page_title: "Blog — LantingGuide | Hospital Information & Appointment Assistance in China",
+                    nav_home: "Home",
+                    nav_advantages: "Advantages",
+                    nav_process: "Process",
+                    nav_cities: "Cities",
+                    nav_blog: "Blog",
+                    nav_matcher: "Consultation Helper",
+                    nav_scope: "Scope & Disclaimer",
+                    nav_contact_cta: "Consult Now",
+                    blog_badge: "LantingGuide Blog • 兰亭导医",
+                    blog_title: "Practical Guides for Hospital Visits & Coordination in China",
+                    blog_subtitle: "Clear notes on patient files, 4 ways to book with a passport, pre-visit preparation, payment basics, and non-medical coordination scope.",
+                    post1_tag: "Step-by-Step Guide",
+                    post1_date: "December 13, 2026",
+                    post1_title: "How to Book a Doctor's Appointment in China with a Passport: Step by Step",
+                    post1_desc: "From creating a patient file and 4 booking methods to advance preparation, visit day steps, payment, and what to do if slots are full.",
+                    read_more: "Read Article",
+                    blog_notice: "This article is for information only. LantingGuide is not a medical organization and does not give medical advice. The hospital decides whether to accept you as a patient.",
+                    footer_brand: "LantingGuide — Hospital Information & Appointment Assistance in China",
+                    footer_note: "Non-medical hospital information and appointment coordination. Medical fees are paid directly to the hospital.",
+                    footer_disclaimer: "Not medical advice or a guarantee of appointments or clinical outcomes."
+                }
+            };
+
+            window.switchBlogLanguage = function (lang) {
+                var dict = BLOG_I18N[lang];
+                if (!dict) return;
+                document.documentElement.lang = lang === "zh" ? "zh-CN" : lang;
+                if (dict.page_title) document.title = dict.page_title;
+
+                var nodes = document.querySelectorAll("[data-i18n]");
+                for (var i = 0; i < nodes.length; i++) {
+                    var key = nodes[i].getAttribute("data-i18n");
+                    if (Object.prototype.hasOwnProperty.call(dict, key)) {
+                        nodes[i].textContent = dict[key];
+                    }
+                }
+
+                var langs = ["ru", "zh", "en"];
+                for (var j = 0; j < langs.length; j++) {
+                    var btn = document.getElementById("lang-btn-" + langs[j]);
+                    if (btn) {
+                        if (langs[j] === lang) {
+                            btn.className = "px-2.5 py-1.5 rounded-lg text-xs font-bold transition bg-white text-[#0F2438] shadow-sm";
+                        } else {
+                            btn.className = "px-2.5 py-1.5 rounded-lg text-xs font-bold transition text-slate-600 hover:text-[#0F2438]";
+                        }
+                    }
+                }
+            };
+
+            window.toggleMobileNav = function () {
+                var nav = document.getElementById("mobile-nav");
+                if (nav) nav.classList.toggle("hidden");
+            };
+
+            window.closeMobileNav = function () {
+                var nav = document.getElementById("mobile-nav");
+                if (nav) nav.classList.add("hidden");
+            };
+
+            window.switchBlogLanguage("ru");
+        })();
+    </script>
+</body>
+</html>
