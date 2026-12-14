@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Как проходит приём в китайской клинике: пошаговая схема для иностранца | LantingGuide</title>
+    <meta name="description" content="От регистрации по паспорту до аптеки: как устроен визит к врачу в китайской больнице, в каком порядке платить и где нужен переводчик.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', '"Noto Sans SC"', 'sans-serif'],
+                    },
+                    colors: {
+                        slatebrand: {
+                            950: '#091726',
+                            900: '#0F2438',
+                            800: '#16324A',
+                            700: '#214768',
+                        },
+                        alabaster: {
+                            50: '#F7F9FB',
+                            100: '#EEF2F6',
+                        },
+                        jade: {
+                            50: '#EAF6F2',
+                            100: '#D0ECE3',
+                            500: '#157A6E',
+                            600: '#157A6E',
+                            700: '#106157',
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+</head>
+<body class="bg-alabaster-50 text-slate-800 antialiased selection:bg-jade-600 selection:text-white">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between py-3.5 gap-4">
+                <a href="/" class="shrink-0 inline-flex items-baseline text-2xl sm:text-[26px] font-bold tracking-tight select-none" aria-label="LantingGuide">
+                    <span class="text-[#0F2438]">Lanting</span><span class="text-[#157A6E]">Guide</span>
+                </a>
+
+                <nav class="hidden lg:flex items-center gap-6 text-sm font-semibold text-slate-600" aria-label="Primary Navigation">
+                    <a href="/#advantages" class="hover:text-[#157A6E] transition" data-i18n="nav_advantages">Преимущества</a>
+                    <a href="/#process" class="hover:text-[#157A6E] transition" data-i18n="nav_process">Этапы работы</a>
+                    <a href="/#cities" class="hover:text-[#157A6E] transition" data-i18n="nav_cities">Города</a>
+                    <a href="/#matcher" class="hover:text-[#157A6E] transition" data-i18n="nav_matcher">Подбор и запрос</a>
+                    <a href="/blog/" class="text-[#157A6E] font-bold transition" data-i18n="nav_blog">Блог</a>
+                    <a href="/#scope" class="hover:text-[#157A6E] transition" data-i18n="nav_scope">Условия и дисклеймер</a>
+                </nav>
+
+                <div class="flex items-center gap-2.5">
+                    <div class="inline-flex items-center bg-alabaster-100 p-1 rounded-xl border border-slate-200" role="group" aria-label="Language Switcher">
+                        <button type="button" id="lang-btn-ru" onclick="switchArticleLanguage('ru')" class="px-2.5 py-1.5 rounded-lg text-xs font-bold transition bg-white text-[#0F2438] shadow-sm">
+                            RU
+                        </button>
+                        <button type="button" id="lang-btn-zh" onclick="switchArticleLanguage('zh')" class="px-2.5 py-1.5 rounded-lg text-xs font-bold transition text-slate-600 hover:text-[#0F2438]">
+                            中文
+                        </button>
+                        <button type="button" id="lang-btn-en" onclick="switchArticleLanguage('en')" class="px-2.5 py-1.5 rounded-lg text-xs font-bold transition text-slate-600 hover:text-[#0F2438]">
+                            EN
+                        </button>
+                    </div>
+
+                    <a href="/#matcher" class="hidden sm:inline-flex items-center gap-1.5 bg-[#157A6E] hover:bg-[#106157] text-white text-xs font-bold px-3.5 py-2 rounded-xl transition shadow-sm">
+                        <i class="fa-regular fa-comment-dots"></i>
+                        <span data-i18n="nav_contact_cta">Консультация</span>
+                    </a>
+
+                    <button type="button" onclick="toggleMobileNav()" aria-label="Toggle Menu" class="lg:hidden p-2.5 rounded-xl text-slate-700 hover:bg-alabaster-100 transition">
+                        <i class="fa-solid fa-bars text-base"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="mobile-nav" class="hidden lg:hidden bg-white border-t border-slate-200/80 px-4 py-3 space-y-1">
+            <a href="/" onclick="closeMobileNav()" class="block px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-alabaster-50" data-i18n="nav_home">Главная</a>
+            <a href="/#advantages" onclick="closeMobileNav()" class="block px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-alabaster-50" data-i18n="nav_advantages">Преимущества</a>
+            <a href="/#process" onclick="closeMobileNav()" class="block px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-alabaster-50" data-i18n="nav_process">Этапы работы</a>
+            <a href="/#cities" onclick="closeMobileNav()" class="block px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-alabaster-50" data-i18n="nav_cities">Города</a>
+            <a href="/#matcher" onclick="closeMobileNav()" class="block px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-alabaster-50" data-i18n="nav_matcher">Подбор и запрос</a>
+            <a href="/blog/" onclick="closeMobileNav()" class="block px-3 py-2 rounded-xl text-sm font-bold text-[#157A6E] bg-jade-50" data-i18n="nav_blog">Блог</a>
+            <a href="/#scope" onclick="closeMobileNav()" class="block px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-alabaster-50" data-i18n="nav_scope">Условия и дисклеймер</a>
+        </div>
+    </header>
+
+    <main class="py-10 sm:py-14">
+        <article class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 bg-white rounded-3xl border border-slate-200/90 p-6 sm:p-10 shadow-sm space-y-6">
+            <div class="text-xs font-bold text-[#157A6E]">
+                <a href="/blog/" class="hover:underline" data-i18n="back_to_blog">← Вернуться в блог</a>
+            </div>
+
+            <h1 class="text-2xl sm:text-4xl font-extrabold text-[#0F2438] leading-tight" data-i18n="art_h1">
+                Как проходит приём в китайской клинике: пошаговая схема для иностранца
+            </h1>
+
+            <p class="text-sm sm:text-base text-slate-700 leading-relaxed" data-i18n="art_lead">
+                Визит в китайскую больницу устроен иначе, чем в привычной поликлинике. Оплата происходит на нескольких этапах, а не один раз в конце, и перемещаться приходится между кабинетами, кассами и аптекой. Ниже общая схема, по которой работает большинство больниц. Порядок и детали в конкретной клинике могут отличаться.
+            </p>
+
+            <!-- Overview Table -->
+            <h2 class="text-xl sm:text-2xl font-extrabold text-[#0F2438] pt-2" data-i18n="h_overview">
+                Общая схема визита
+            </h2>
+            <div class="overflow-x-auto rounded-2xl border border-slate-200">
+                <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                    <thead>
+                        <tr class="bg-alabaster-100 text-[#0F2438] font-extrabold border-b border-slate-200">
+                            <th class="py-3 px-4 w-20" data-i18n="tbl_step">Шаг</th>
+                            <th class="py-3 px-4" data-i18n="tbl_what">Что происходит</th>
+                            <th class="py-3 px-4" data-i18n="tbl_term">Китайский термин</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-200 text-slate-700">
+                        <tr>
+                            <td class="py-3 px-4 font-bold text-[#0F2438]">1</td>
+                            <td class="py-3 px-4" data-i18n="row1_what">Регистрация и оплата регистрационного сбора</td>
+                            <td class="py-3 px-4 font-medium text-[#157A6E]">挂号, guàhào</td>
+                        </tr>
+                        <tr>
+                            <td class="py-3 px-4 font-bold text-[#0F2438]">2</td>
+                            <td class="py-3 px-4" data-i18n="row2_what">Ожидание вызова по номеру</td>
+                            <td class="py-3 px-4 text-slate-400">—</td>
+                        </tr>
+                        <tr>
+                            <td class="py-3 px-4 font-bold text-[#0F2438]">3</td>
+                            <td class="py-3 px-4" data-i18n="row3_what">Приём у врача</td>
+                            <td class="py-3 px-4 font-medium text-[#157A6E]">看医生, kàn yīshēng</td>
+                        </tr>
+                        <tr>
+                            <td class="py-3 px-4 font-bold text-[#0F2438]">4</td>
+                            <td class="py-3 px-4" data-i18n="row4_what">Назначение анализов или исследований</td>
+                            <td class="py-3 px-4 font-medium text-[#157A6E]">开检查, kāi jiǎnchá</td>
+                        </tr>
+                        <tr>
+                            <td class="py-3 px-4 font-bold text-[#0F2438]">5</td>
+                            <td class="py-3 px-4" data-i18n="row5_what">Оплата назначенного</td>
+                            <td class="py-3 px-4 font-medium text-[#157A6E]">缴费, jiǎofèi</td>
+                        </tr>
+                        <tr>
+                            <td class="py-3 px-4 font-bold text-[#0F2438]">6</td>
+                            <td class="py-3 px-4" data-i18n="row6_what">Прохождение анализов и исследований</td>
+                            <td class="py-3 px-4 text-slate-400">—</td>
+                        </tr>
+                        <tr>
+                            <td class="py-3 px-4 font-bold text-[#0F2438]">7</td>
+                            <td class="py-3 px-4" data-i18n="row7_what">Рецепт, оплата и получение лекарств</td>
+                            <td class="py-3 px-4 font-medium text-[#157A6E]">处方 chǔfāng, 药房 yàofáng</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Step 1 -->
+            <h2 class="text-xl sm:text-2xl font-extrabold text-[#0F2438] pt-2" data-i18n="h_s1">
+                Шаг 1. Регистрация
+            </h2>
+            <p class="text-sm sm:text-base text-slate-700 leading-relaxed" data-i18n="p_s1_1">
+                После прибытия в больницу нужно зарегистрироваться на приём и оплатить регистрационный сбор. Для этого нужен паспорт. Иногда полезна записка с названием отделения на китайском языке.
+            </p>
+            <p class="text-sm sm:text-base text-slate-700 leading-relaxed" data-i18n="p_s1_2">
+                Регистрация делается на настоящее имя, по паспорту. Размер сбора зависит от статуса врача.
+            </p>
+
+            <!-- Step 2 -->
+            <h2 class="text-xl sm:text-2xl font-extrabold text-[#0F2438] pt-2" data-i18n="h_s2">
+                Шаг 2. Ожидание
+            </h2>
+            <p class="text-sm sm:text-base text-slate-700 leading-relaxed" data-i18n="p_s2">
+                После регистрации вы получаете номер очереди. Очередь показывают на экранах у кабинетов, и когда ваш номер появляется, нужно войти в кабинет.
+            </p>
+
+            <!-- Step 3 -->
+            <h2 class="text-xl sm:text-2xl font-extrabold text-[#0F2438] pt-2" data-i18n="h_s3">
+                Шаг 3. Приём у врача
+            </h2>
+            <p class="text-sm sm:text-base text-slate-700 leading-relaxed" data-i18n="p_s3">
+                Врач спрашивает о проблеме и при необходимости проводит осмотр. Консультация бывает очень короткой, поэтому стоит заранее подготовить краткое описание ситуации и имеющиеся медицинские документы, переведённые на китайский или английский.
+            </p>
+
+            <!-- Step 4 -->
+            <h2 class="text-xl sm:text-2xl font-extrabold text-[#0F2438] pt-2" data-i18n="h_s4">
+                Шаг 4. Оплата назначенного
+            </h2>
+            <p class="text-sm sm:text-base text-slate-700 leading-relaxed" data-i18n="p_s4">
+                Если врач назначил анализы или исследования, их сначала оплачивают, а потом проходят. Оплата проходит в кассе, на терминале или через WeChat Pay и Alipay.
+            </p>
+
+            <!-- Step 5 -->
+            <h2 class="text-xl sm:text-2xl font-extrabold text-[#0F2438] pt-2" data-i18n="h_s5">
+                Шаг 5. Анализы и исследования
+            </h2>
+            <p class="text-sm sm:text-base text-slate-700 leading-relaxed" data-i18n="p_s5">
+                Квитанция об оплате направляет в нужный кабинет, часто на другом этаже.
+            </p>
+
+            <!-- Step 6 -->
+            <h2 class="text-xl sm:text-2xl font-extrabold text-[#0F2438] pt-2" data-i18n="h_s6">
+                Шаг 6. Рецепт и аптека
+            </h2>
+            <p class="text-sm sm:text-base text-slate-700 leading-relaxed" data-i18n="p_s6_1">
+                Если врач выписал рецепт, его тоже сначала оплачивают, а затем получают лекарства в больничной аптеке, предъявив рецепт.
+            </p>
+            <p class="text-sm sm:text-base text-slate-700 leading-relaxed" data-i18n="p_s6_2">
+                Китайская аптека, как правило, не отпускает лекарства по рецепту, выписанному в другой стране.
+            </p>
+
+            <!-- Where Interpreter is Needed -->
+            <h2 class="text-xl sm:text-2xl font-extrabold text-[#0F2438] pt-2" data-i18n="h_interp">
+                Где нужен переводчик
+            </h2>
+            <p class="text-sm sm:text-base text-slate-700 leading-relaxed" data-i18n="p_interp">
+                Языковой барьер чаще всего заметен в трёх местах: на приёме у врача (описать ситуацию и понять назначения), при оплате и при ориентации внутри больницы. Переводчик помогает точнее понимать инструкции. Медицинские решения принимает только врач.
+            </p>
+
+            <!-- What to Bring -->
+            <h2 class="text-xl sm:text-2xl font-extrabold text-[#0F2438] pt-2" data-i18n="h_bring">
+                Что взять с собой
+            </h2>
+            <ul class="list-disc list-inside space-y-2 text-sm sm:text-base text-slate-700 leading-relaxed">
+                <li data-i18n="bring_1">паспорт;</li>
+                <li data-i18n="bring_2">переведённые медицинские документы, если они есть;</li>
+                <li data-i18n="bring_3">способ оплаты, который принимает больница;</li>
+                <li data-i18n="bring_4">записанные вопросы к врачу и название отделения на китайском.</li>
+            </ul>
+
+            <!-- FAQ -->
+            <h2 class="text-xl sm:text-2xl font-extrabold text-[#0F2438] pt-2" data-i18n="h_faq">
+                Частые вопросы
+            </h2>
+            <div class="space-y-4 text-sm sm:text-base text-slate-700 leading-relaxed">
+                <div>
+                    <h3 class="font-bold text-[#0F2438]" data-i18n="faq1_q">Можно ли прийти без записи?</h3>
+                    <p class="mt-1" data-i18n="faq1_a">Во многих больницах регистрируются на месте. Для международных отделений запись обычно делают заранее.</p>
+                </div>
+                <div>
+                    <h3 class="font-bold text-[#0F2438]" data-i18n="faq2_q">Нужно ли платить сразу за всё?</h3>
+                    <p class="mt-1" data-i18n="faq2_a">Нет. Оплата происходит по мере назначений: регистрационный сбор, затем анализы, затем лекарства.</p>
+                </div>
+                <div>
+                    <h3 class="font-bold text-[#0F2438]" data-i18n="faq3_q">Кто принимает решение о приёме?</h3>
+                    <p class="mt-1" data-i18n="faq3_a">Клиника и врач. Мы не гарантируем приём и не вмешиваемся в медицинские решения.</p>
+                </div>
+            </div>
+
+            <!-- LantingGuide & CTA -->
+            <div class="mt-8 rounded-2xl bg-jade-50 border border-[#157A6E]/25 p-6 space-y-3">
+                <h2 class="text-lg sm:text-xl font-extrabold text-[#0F2438]" data-i18n="h_help">
+                    Как LantingGuide может помочь
+                </h2>
+                <p class="text-xs sm:text-sm text-slate-700 leading-relaxed" data-i18n="p_help">
+                    LantingGuide не является медицинской организацией и не даёт медицинских рекомендаций. Мы помогаем с публичной информацией о клиниках, записью, переводом документов и сопровождением переводчика на приёме. Лечение вы оплачиваете напрямую клинике.
+                </p>
+                <p class="text-xs sm:text-sm">
+                    <a href="/blog/kak-zapisatsya/" class="font-bold text-[#0F2438] hover:text-[#157A6E] underline underline-offset-4" data-i18n="read_also">
+                        Читайте также: Как записаться к врачу в Китае по паспорту
+                    </a>
+                </p>
+                <p class="pt-1">
+                    <a href="/#matcher" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-extrabold text-[#157A6E] hover:text-[#106157] underline underline-offset-4" data-i18n="contact_line">
+                        Перейти к разделу «Подбор и запрос» →
+                    </a>
+                </p>
+                <p class="text-xs italic text-slate-500 pt-1" data-i18n="art_bottom_disclaimer">
+                    Материал носит справочный характер и не является медицинской консультацией.
+                </p>
+            </div>
+        </article>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slatebrand-950 text-slate-300 border-t border-slatebrand-800 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+            <div class="space-y-1">
+                <p class="text-sm sm:text-base font-bold text-white" data-i18n="footer_brand">
+                    LantingGuide — информация о клиниках и помощь с записью в Китае
+                </p>
+                <p class="text-xs text-slate-400" data-i18n="footer_note">
+                    Немедицинская информационная и координационная поддержка. Оплата медицинских услуг производится напрямую в больницу.
+                </p>
+            </div>
+            <p class="text-xs text-slate-400 max-w-md leading-relaxed" data-i18n="footer_disclaimer">
+                Не является медицинской консультацией или гарантией приёма/результатов лечения.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        (function () {
+            "use strict";
+
+            var ARTICLE_I18N = {
+                ru: {
+                    page_title: "Как проходит приём в китайской клинике: пошаговая схема для иностранца | LantingGuide",
+                    nav_home: "Главная",
+                    nav_advantages: "Преимущества",
+                    nav_process: "Этапы работы",
+                    nav_cities: "Города",
+                    nav_blog: "Блог",
+                    nav_matcher: "Подбор и запрос",
+                    nav_scope: "Условия и дисклеймер",
+                    nav_contact_cta: "Консультация",
+                    back_to_blog: "← Вернуться в блог",
+                    art_h1: "Как проходит приём в китайской клинике: пошаговая схема для иностранца",
+                    art_lead: "Визит в китайскую больницу устроен иначе, чем в привычной поликлинике. Оплата происходит на нескольких этапах, а не один раз в конце, и перемещаться приходится между кабинетами, кассами и аптекой. Ниже общая схема, по которой работает большинство больниц. Порядок и детали в конкретной клинике могут отличаться.",
+                    h_overview: "Общая схема визита",
+                    tbl_step: "Шаг",
+                    tbl_what: "Что происходит",
+                    tbl_term: "Китайский термин",
+                    row1_what: "Регистрация и оплата регистрационного сбора",
+                    row2_what: "Ожидание вызова по номеру",
+                    row3_what: "Приём у врача",
+                    row4_what: "Назначение анализов или исследований",
+                    row5_what: "Оплата назначенного",
+                    row6_what: "Прохождение анализов и исследований",
+                    row7_what: "Рецепт, оплата и получение лекарств",
+                    h_s1: "Шаг 1. Регистрация",
+                    p_s1_1: "После прибытия в больницу нужно зарегистрироваться на приём и оплатить регистрационный сбор. Для этого нужен паспорт. Иногда полезна записка с названием отделения на китайском языке.",
+                    p_s1_2: "Регистрация делается на настоящее имя, по паспорту. Размер сбора зависит от статуса врача.",
+                    h_s2: "Шаг 2. Ожидание",
+                    p_s2: "После регистрации вы получаете номер очереди. Очередь показывают на экранах у кабинетов, и когда ваш номер появляется, нужно войти в кабинет.",
+                    h_s3: "Шаг 3. Приём у врача",
+                    p_s3: "Врач спрашивает о проблеме и при необходимости проводит осмотр. Консультация бывает очень короткой, поэтому стоит заранее подготовить краткое описание ситуации и имеющиеся медицинские документы, переведённые на китайский или английский.",
+                    h_s4: "Шаг 4. Оплата назначенного",
+                    p_s4: "Если врач назначил анализы или исследования, их сначала оплачивают, а потом проходят. Оплата проходит в кассе, на терминале или через WeChat Pay и Alipay.",
+                    h_s5: "Шаг 5. Анализы и исследования",
+                    p_s5: "Квитанция об оплате направляет в нужный кабинет, часто на другом этаже.",
+                    h_s6: "Шаг 6. Рецепт и аптека",
+                    p_s6_1: "Если врач выписал рецепт, его тоже сначала оплачивают, а затем получают лекарства в больничной аптеке, предъявив рецепт.",
+                    p_s6_2: "Китайская аптека, как правило, не отпускает лекарства по рецепту, выписанному в другой стране.",
+                    h_interp: "Где нужен переводчик",
+                    p_interp: "Языковой барьер чаще всего заметен в трёх местах: на приёме у врача (описать ситуацию и понять назначения), при оплате и при ориентации внутри больницы. Переводчик помогает точнее понимать инструкции. Медицинские решения принимает только врач.",
+                    h_bring: "Что взять с собой",
+                    bring_1: "паспорт;",
+                    bring_2: "переведённые медицинские документы, если они есть;",
+                    bring_3: "способ оплаты, который принимает больница;",
+                    bring_4: "записанные вопросы к врачу и название отделения на китайском.",
+                    h_faq: "Частые вопросы",
+                    faq1_q: "Можно ли прийти без записи?",
+                    faq1_a: "Во многих больницах регистрируются на месте. Для международных отделений запись обычно делают заранее.",
+                    faq2_q: "Нужно ли платить сразу за всё?",
+                    faq2_a: "Нет. Оплата происходит по мере назначений: регистрационный сбор, затем анализы, затем лекарства.",
+                    faq3_q: "Кто принимает решение о приёме?",
+                    faq3_a: "Клиника и врач. Мы не гарантируем приём и не вмешиваемся в медицинские решения.",
+                    h_help: "Как LantingGuide может помочь",
+                    p_help: "LantingGuide не является медицинской организацией и не даёт медицинских рекомендаций. Мы помогаем с публичной информацией о клиниках, записью, переводом документов и сопровождением переводчика на приёме. Лечение вы оплачиваете напрямую клинике.",
+                    read_also: "Читайте также: Как записаться к врачу в Китае по паспорту",
+                    contact_line: "Перейти к разделу «Подбор и запрос» →",
+                    art_bottom_disclaimer: "Материал носит справочный характер и не является медицинской консультацией.",
+                    footer_brand: "LantingGuide — информация о клиниках и помощь с записью в Китае",
+                    footer_note: "Немедицинская информационная и координационная поддержка. Оплата медицинских услуг производится напрямую в больницу.",
+                    footer_disclaimer: "Не является медицинской консультацией или гарантией приёма/результатов лечения."
+                },
+                zh: {
+                    page_title: "中国医院就诊流程：外国人分步指南 | LantingGuide",
+                    nav_home: "首页",
+                    nav_advantages: "四个优势",
+                    nav_process: "服务流程",
+                    nav_cities: "覆盖城市",
+                    nav_blog: "博客",
+                    nav_matcher: "需求匹配",
+                    nav_scope: "免责声明",
+                    nav_contact_cta: "立即咨询",
+                    back_to_blog: "← 返回博客列表",
+                    art_h1: "中国医院就诊流程：外国人分步指南",
+                    art_lead: "在中国看病与常规门诊不同。缴费往往分多次进行，而不是最后一次性结清，并且需要在诊室、收费处和药房之间走动。以下是大多数医院的常见流程，具体医院的顺序与细节可能有所差异。",
+                    h_overview: "就诊流程总览",
+                    tbl_step: "步骤",
+                    tbl_what: "主要环节",
+                    tbl_term: "中文术语",
+                    row1_what: "挂号登记并缴纳挂号费",
+                    row2_what: "按叫号等待就诊",
+                    row3_what: "医生面诊",
+                    row4_what: "开具检查或化验单",
+                    row5_what: "缴纳检查与化验费用",
+                    row6_what: "完成检查或化验",
+                    row7_what: "开具处方、缴费并取药",
+                    h_s1: "第 1 步：挂号登记",
+                    p_s1_1: "到达医院后需要办理挂号并缴纳挂号费，请携带护照。有时准备一张写有中文科室名称的便条会很方便。",
+                    p_s1_2: "挂号需凭护照按真实姓名办理，挂号费金额与医生级别有关。",
+                    h_s2: "第 2 步：候诊叫号",
+                    p_s2: "挂号后会获得排队号码。诊室外的屏幕上会显示叫号信息，叫到您的号码后再进入诊室。",
+                    h_s3: "第 3 步：医生面诊",
+                    p_s3: "医生会询问病情并在需要时进行检查。面诊时间可能较短，建议提前准备好简要病情说明以及翻译成中文或英文的既有病历资料。",
+                    h_s4: "第 4 步：缴纳检查费用",
+                    p_s4: "如果医生开具了化验或检查，通常先缴费再做检查。可通过人工窗口、自助终端、微信支付或支付宝付款。",
+                    h_s5: "第 5 步：做检查与化验",
+                    p_s5: "缴费凭证会指引您前往对应的检查或采血科室，往往位于不同楼层。",
+                    h_s6: "第 6 步：处方与取药",
+                    p_s6_1: "如果医生开具了处方，同样需要先缴费，再凭处方到医院药房领取药品。",
+                    p_s6_2: "中国医院药房通常不按境外开具的处方发药。",
+                    h_interp: "哪些环节需要口译协助",
+                    p_interp: "语言障碍最常出现在三个环节：医生面诊时（说明病情与理解医嘱）、缴费环节以及院内找路。口译有助于更准确地理解说明，但医疗决定仅由医生作出。",
+                    h_bring: "建议随身携带",
+                    bring_1: "护照原件；",
+                    bring_2: "已翻译的医疗资料（如有）；",
+                    bring_3: "医院支持的支付方式；",
+                    bring_4: "想问医生的问题以及中文科室名称。",
+                    h_faq: "常见问题",
+                    faq1_q: "可以不预约直接去吗？",
+                    faq1_a: "许多医院支持现场挂号；国际医疗部通常建议提前预约。",
+                    faq2_q: "需要一次性付清所有费用吗？",
+                    faq2_a: "不需要，通常按环节分步缴费：先挂号费，再检查费，最后药品费。",
+                    faq3_q: "是否能就诊由谁决定？",
+                    faq3_a: "由医院和医生决定。我们不保证接诊，也不参与医疗决策。",
+                    h_help: "LantingGuide 如何提供协助",
+                    p_help: "LantingGuide 不是医疗机构，不提供医疗建议。我们协助整理医院公开信息、说明挂号流程、联系国际医疗部、翻译文件并提供就诊口译陪同，医疗费用由您直接支付给医院。",
+                    read_also: "延伸阅读：外国人如何凭护照在中国医院挂号：分步指南",
+                    contact_line: "前往「需求匹配」填写需求 →",
+                    art_bottom_disclaimer: "本文仅供信息参考，不构成医疗建议。",
+                    footer_brand: "LantingGuide — 中国医院信息与预约协助",
+                    footer_note: "非医疗类医院信息整理与预约协助支持；医疗费用由医院直接收取。",
+                    footer_disclaimer: "非医疗建议，亦不保证医院接诊安排或诊疗结果。"
+                },
+                en: {
+                    page_title: "How a Doctor Visit Works in a Chinese Hospital: Step-by-Step Guide for Foreigners | LantingGuide",
+                    nav_home: "Home",
+                    nav_advantages: "Advantages",
+                    nav_process: "Process",
+                    nav_cities: "Cities",
+                    nav_blog: "Blog",
+                    nav_matcher: "Consultation Helper",
+                    nav_scope: "Scope & Disclaimer",
+                    nav_contact_cta: "Consult Now",
+                    back_to_blog: "← Back to Blog",
+                    art_h1: "How a Doctor Visit Works in a Chinese Hospital: Step-by-Step Guide for Foreigners",
+                    art_lead: "Visiting a hospital in China works differently from a standard clinic. Payments happen at several stages rather than once at the end, and you move between rooms, payment counters, and the pharmacy. Below is the general flow used by most hospitals; exact order and details vary by clinic.",
+                    h_overview: "Visit Overview",
+                    tbl_step: "Step",
+                    tbl_what: "What Happens",
+                    tbl_term: "Chinese Term",
+                    row1_what: "Registration and registration fee payment",
+                    row2_what: "Waiting for your queue number",
+                    row3_what: "Doctor consultation",
+                    row4_what: "Ordering tests or scans",
+                    row5_what: "Paying for ordered tests or scans",
+                    row6_what: "Taking tests or scans",
+                    row7_what: "Prescription, payment, and picking up medication",
+                    h_s1: "Step 1. Registration",
+                    p_s1_1: "After arriving at the hospital, you register for an appointment and pay the registration fee. You need your passport, and a note with the department name in Chinese can sometimes help.",
+                    p_s1_2: "Registration is done under your real name using your passport. The fee depends on the doctor's tier.",
+                    h_s2: "Step 2. Waiting",
+                    p_s2: "After registering, you receive a queue number. Displays outside consultation rooms show the queue, and you enter when your number appears.",
+                    h_s3: "Step 3. Doctor Consultation",
+                    p_s3: "The doctor asks about your issue and performs an exam if needed. Consultations can be brief, so it helps to prepare a short summary and existing medical records translated into Chinese or English.",
+                    h_s4: "Step 4. Paying for Orders",
+                    p_s4: "If the doctor orders lab tests or imaging, you pay first and then take the tests. Payment is made at a counter, self-service kiosk, or via WeChat Pay and Alipay.",
+                    h_s5: "Step 5. Tests and Scans",
+                    p_s5: "Your payment slip directs you to the right room or lab, often on another floor.",
+                    h_s6: "Step 6. Prescription and Pharmacy",
+                    p_s6_1: "If the doctor writes a prescription, you pay for it first and then collect the medication at the hospital pharmacy with the prescription.",
+                    p_s6_2: "A Chinese pharmacy generally does not dispense medication based on a prescription issued in another country.",
+                    h_interp: "Where an Interpreter Helps",
+                    p_interp: "Language barriers are most noticeable in three places: during the doctor visit (describing symptoms and understanding instructions), when paying, and while finding your way inside the hospital. An interpreter helps clarify instructions, while medical decisions belong solely to the doctor.",
+                    h_bring: "What to Bring",
+                    bring_1: "your passport;",
+                    bring_2: "translated medical records, if you have them;",
+                    bring_3: "a payment method accepted by the hospital;",
+                    bring_4: "written questions for the doctor and the department name in Chinese.",
+                    h_faq: "Frequently Asked Questions",
+                    faq1_q: "Can I walk in without an appointment?",
+                    faq1_a: "Many hospitals allow on-site registration. For international departments, booking in advance is usually recommended.",
+                    faq2_q: "Do I pay for everything at once?",
+                    faq2_a: "No. Payments happen step by step as items are ordered: registration fee first, then tests, then medication.",
+                    faq3_q: "Who decides whether I am seen?",
+                    faq3_a: "The hospital and the doctor. We do not guarantee appointments or intervene in medical decisions.",
+                    h_help: "How LantingGuide Can Help",
+                    p_help: "LantingGuide is not a medical organization and does not give medical advice. We assist with public hospital information, booking support, document translation, and on-site interpretation. You pay the hospital directly for medical care.",
+                    read_also: "Read also: How to Book a Doctor's Appointment in China with a Passport",
+                    contact_line: "Go to Consultation Helper →",
+                    art_bottom_disclaimer: "For informational purposes only; not medical advice.",
+                    footer_brand: "LantingGuide — Hospital Information & Appointment Assistance in China",
+                    footer_note: "Non-medical hospital information and appointment coordination. Medical fees are paid directly to the hospital.",
+                    footer_disclaimer: "Not medical advice or a guarantee of appointments or clinical outcomes."
+                }
+            };
+
+            window.switchArticleLanguage = function (lang) {
+                var dict = ARTICLE_I18N[lang];
+                if (!dict) return;
+                try { localStorage.setItem("lg_lang", lang); } catch (e) {}
+                document.documentElement.lang = lang === "zh" ? "zh-CN" : lang;
+                if (dict.page_title) document.title = dict.page_title;
+
+                var nodes = document.querySelectorAll("[data-i18n]");
+                for (var i = 0; i < nodes.length; i++) {
+                    var key = nodes[i].getAttribute("data-i18n");
+                    if (Object.prototype.hasOwnProperty.call(dict, key)) {
+                        nodes[i].textContent = dict[key];
+                    }
+                }
+
+                var langs = ["ru", "zh", "en"];
+                for (var j = 0; j < langs.length; j++) {
+                    var btn = document.getElementById("lang-btn-" + langs[j]);
+                    if (btn) {
+                        if (langs[j] === lang) {
+                            btn.className = "px-2.5 py-1.5 rounded-lg text-xs font-bold transition bg-white text-[#0F2438] shadow-sm";
+                        } else {
+                            btn.className = "px-2.5 py-1.5 rounded-lg text-xs font-bold transition text-slate-600 hover:text-[#0F2438]";
+                        }
+                    }
+                }
+            };
+
+            window.toggleMobileNav = function () {
+                var nav = document.getElementById("mobile-nav");
+                if (nav) nav.classList.toggle("hidden");
+            };
+
+            window.closeMobileNav = function () {
+                var nav = document.getElementById("mobile-nav");
+                if (nav) nav.classList.add("hidden");
+            };
+
+            var savedLang = null;
+            try { savedLang = localStorage.getItem("lg_lang"); } catch (e) {}
+            window.switchArticleLanguage(savedLang || "ru");
+        })();
+    </script>
+</body>
+</html>
